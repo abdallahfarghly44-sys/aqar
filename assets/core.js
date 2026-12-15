@@ -1,6 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { CFG } from './config.js';
 
-export const sb = createClient(window.AQAR_CONFIG.url, window.AQAR_CONFIG.key, {
+export const sb = createClient(CFG.url, CFG.key, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 });
 
