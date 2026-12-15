@@ -3,49 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عقارات — بيع وإيجار شقق وأراضي ومحلات</title>
-<meta name="description" content="مكتب عقاري متخصص في بيع وإيجار الشقق والأراضي والمحلات. معاينة، تفاوض، ومتابعة كاملة لحد العقد.">
-<meta name="theme-color" content="#0F1A21">
+<title>{office} — عقارات للبيع والإيجار</title>
+<meta name="description" content="شقق وفيلات ومحلات وأراضي للبيع والإيجار، بتفاصيل واضحة ورقم المسؤول عن كل عقار.">
+<meta name="theme-color" content="#0E1A22">
 <meta property="og:type" content="website">
-<meta property="og:title" content="عقارات — بيع وإيجار شقق وأراضي ومحلات">
-<meta property="og:description" content="شقق وأراضٍ ومحلات مختارة، مع متابعة كاملة من المعاينة لحد العقد.">
+<meta property="og:title" content="{office} — عقارات للبيع والإيجار">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F1A21'/%3E%3Cpath d='M5 12.2 12 6l7 6.2M7.4 11.2V19h9.2v-7.8' fill='none' stroke='%23BE9750' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E1A22'/%3E%3Cpath d='M5 12.2 12 6l7 6.2M7.4 11.2V19h9.2v-7.8' fill='none' stroke='%23BE9750' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
-<div class="demo-bar" id="demoBar" hidden>نسخة تجريبية — <b>الأسماء والأرقام والصور مؤقتة</b>، والعقارات للعرض فقط</div>
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="#/home" aria-label="الرئيسية">
-      <span class="brand-mark" aria-hidden="true">
+    <a class="brand" href="index.html" aria-label="الرئيسية">
+      <span class="brand-mark" data-office="logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/><path d="M10 19.8v-5.2h4v5.2"/></svg>
       </span>
-      <span class="brand-txt"><strong data-site="officeName" data-label="اسم المكتب">اسم المكتب</strong><small>عقارات</small></span>
+      <span class="brand-txt"><strong data-office="name">اسم المكتب</strong><small>عقارات</small></span>
     </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="أقسام الموقع">
-      <a href="#/home" data-route="home">الرئيسية</a>
-      <a href="#/listings" data-route="listings">العقارات</a>
-      <a href="#/about" data-route="about">عن المكتب</a>
-      <a href="#/contact" data-route="contact">اتصل بنا</a>
+      <a href="index.html">الرئيسية</a>
+      <a href="listings.html">العقارات</a>
+      <a href="about.html">عن المكتب</a>
+      <a href="offer.html">عرض عقارك</a>
     </nav>
-    <a class="btn btn-sand btn-sm hdr-cta" data-tel href="tel:+20100000000">
+    <a class="btn btn-sand btn-sm hdr-cta" data-office="phone" href="tel:">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
       اتصل بينا
     </a>
-    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
   </div>
 </header>
 
 <main id="main">
-
-<!-- ============ الرئيسية ============ -->
-<section id="view-home">
-  <div class="hero">
+  <section class="hero">
     <svg class="hero-sky" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
       <g fill="none" stroke="#BE9750" stroke-width="1.1" opacity=".55">
         <path d="M0 230V150h70v-30h46v110M116 230V96h58v134M174 230V120h44v110"/>
@@ -58,70 +53,44 @@
       <g fill="#BE9750" opacity=".22">
         <rect x="126" y="112" width="8" height="8"/><rect x="146" y="112" width="8" height="8"/>
         <rect x="126" y="132" width="8" height="8"/><rect x="146" y="132" width="8" height="8"/>
-        <rect x="404" y="106" width="8" height="8"/><rect x="424" y="106" width="8" height="8"/>
-        <rect x="404" y="128" width="8" height="8"/><rect x="424" y="128" width="8" height="8"/>
-        <rect x="680" y="156" width="8" height="8"/><rect x="700" y="156" width="8" height="8"/>
-        <rect x="846" y="146" width="8" height="8"/><rect x="866" y="146" width="8" height="8"/>
-        <rect x="1212" y="152" width="8" height="8"/><rect x="1230" y="152" width="8" height="8"/>
+        <rect x="772" y="78" width="8" height="8"/><rect x="792" y="78" width="8" height="8"/>
+        <rect x="772" y="98" width="8" height="8"/><rect x="792" y="98" width="8" height="8"/>
+        <rect x="1296" y="96" width="8" height="8"/><rect x="1316" y="96" width="8" height="8"/>
       </g>
     </svg>
     <div class="wrap hero-in">
-      <div class="hero-grid">
-      <div>
-      <span class="eyebrow"><i></i>عقارات بيع وإيجار</span>
-      <h1>عقار يليق <span class="hero-em">بحياتك</span>،<br>ومتابعة لحد العقد</h1>
-      <p class="hero-sub">شقق وأراضٍ ومحلات في <span data-site="area" data-label="المنطقة">المنطقة</span>. بنعرضلك العقار، بنفاوض على السعر، وبنمشي معاك خطوة بخطوة لحد العقد والتسليم.</p>
+      <span class="kicker">وسيط عقاري</span>
+      <h1>عقارات مختارة، بتفاصيل تفرق قبل ما تتعنى.</h1>
+      <p class="lead" id="heroLead">شقق وفيلات ومحلات وأراضي — للبيع والإيجار. كل عقار بصوره ومساحته وسعره، ورقم المسؤول عنه على طول.</p>
       <div class="hero-acts">
-        <a class="btn btn-sand" href="#/listings">شوف العقارات المتاحة</a>
-        <a class="btn btn-ghost" data-wa href="#" style="border-color:rgba(255,255,255,.28);color:#F4F1EA">كلّمنا على واتساب</a>
+        <a class="btn btn-sand" href="listings.html">اتفرج على العقارات</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.28)" href="offer.html">عرض عقارك</a>
       </div>
-      <div class="hero-stats">
-        <div><strong id="statCount">—</strong><span>عقار متاح دلوقتي</span></div>
-        <div><strong id="statRegions">—</strong><span>مناطق بنشتغل فيها</span></div>
-        <div><strong>مجانًا</strong><span>معاينة وتقييم</span></div>
-      </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hv-card">
-          <img id="heroImg" alt="">
-          <div class="hv-chip"><strong id="hvTitle"></strong><span id="hvMeta"></span></div>
-        </div>
-        <div class="hv-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/></svg>
-          <div><strong>مختار بعناية</strong><span>بنزور كل عقار قبل عرضه</span></div>
-        </div>
-      </div>
-      </div>
+      <div class="hero-stats" id="heroStats"></div>
     </div>
-  </div>
+  </section>
 
   <div class="wrap search-wrap">
-    <form class="search" id="quickSearch" role="search">
-      <div class="search-hd">
-        <h2>دوّر على عقارك</h2>
-        <span>فلتر بالسعر والمساحة والمنطقة</span>
-      </div>
+    <form class="search" id="homeSearch">
+      <div class="search-hd"><h2>دور على عقار</h2><span class="note">اختار وابدأ</span></div>
       <div class="search-grid">
         <div class="field">
-          <label for="q-type">نوع العقار</label>
-          <select id="q-type"><option value="">كل الأنواع</option><option>شقة</option><option>أرض</option><option>محل</option></select>
+          <label for="sPurpose">الغرض</label>
+          <select id="sPurpose"><option value="">الكل</option><option value="sale">بيع</option><option value="rent">إيجار</option></select>
         </div>
         <div class="field">
-          <label for="q-region">المنطقة</label>
-          <select id="q-region"><option value="">كل المناطق</option></select>
+          <label for="sType">نوع العقار</label>
+          <select id="sType"><option value="">الكل</option></select>
         </div>
         <div class="field">
-          <label for="q-min">السعر من (ج.م)</label>
-          <input id="q-min" type="number" inputmode="numeric" min="0" step="50000" placeholder="مثال: 1,000,000">
+          <label for="sArea">المنطقة</label>
+          <select id="sArea"><option value="">الكل</option></select>
         </div>
         <div class="field">
-          <label for="q-max">السعر إلى (ج.م)</label>
-          <input id="q-max" type="number" inputmode="numeric" min="0" step="50000" placeholder="مثال: 5,000,000">
+          <label for="sMax">أقصى سعر</label>
+          <input id="sMax" type="number" inputmode="numeric" placeholder="مثال: 3000000">
         </div>
-        <button class="btn btn-sand" type="submit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-          ابحث
-        </button>
+        <button class="btn btn-dark" type="submit">ابحث</button>
       </div>
     </form>
   </div>
@@ -129,286 +98,139 @@
   <section class="sec">
     <div class="wrap">
       <div class="sec-hd">
-        <div>
-          <div class="kicker">مختارة</div>
-          <h2>عقارات مميزة</h2>
-          <p>أقل من عشر عقارات مختارة بنشوفها فعلًا قبل ما نعرضها عليك.</p>
-        </div>
-        <a class="btn btn-ghost" href="#/listings">كل العقارات</a>
+        <div><h2>عقارات معروضة</h2><p>أحدث اللي عندنا، وكل عقار فيه صور ومساحة وسعر واضح.</p></div>
+        <a class="link-more" href="listings.html">كل العقارات</a>
       </div>
       <div class="grid" id="featured"></div>
+      <div id="featuredEmpty" hidden></div>
     </div>
   </section>
 
-  <section class="sec-tight about">
-    <div class="wrap about-grid">
-      <div class="reveal">
-        <div class="kicker">عن المكتب</div>
-        <h2>خبرة في السوق، وراحة بال في التعامل</h2>
-        <p>إحنا مكتب عقاري متخصص في بيع وإيجار الشقق والأراضي والمحلات. شغلنا مش بس نعرض العقار، لكن نتأكد إنه سليم، والسعر عادل، وإن كل الأوراق مظبوطة قبل التوقيع.</p>
-        <p>كل عقار بنعرضه بنزوره الأول، وبنعرف تفاصيله: الوضع القانوني، المرافق، وحيّز البناء. وبعد كده بنمشي معاك لحد التسليم.</p>
-        <ul class="about-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>معاينة حقيقية لكل عقار قبل عرضه</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>مراجعة أوراق ومستندات العقار</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>تفاوض على السعر وتقسيط لو ينفع</li>
-        </ul>
-        <div class="hero-acts" style="margin-top:26px">
-          <a class="btn btn-dark" href="#/about">اعرف أكتر عن المكتب</a>
-        </div>
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)" id="values">
+        <div class="panel"><h3 style="font-size:17px;margin-bottom:8px">صور وتفاصيل حقيقية</h3><p class="note">مش كلام. مساحة، غرف، دور، تشطيب، وصور من الموقع.</p></div>
+        <div class="panel"><h3 style="font-size:17px;margin-bottom:8px">رقم المسؤول عن العقار</h3><p class="note">كل عقار مكتوب عليه مين المسؤول عنه ورقمه، تتكلم معاه على طول.</p></div>
+        <div class="panel"><h3 style="font-size:17px;margin-bottom:8px">متابعة لحد العقد</h3><p class="note">معاينة، تفاوض، ورق، وتسليم — إحنا معاك في كل خطوة.</p></div>
       </div>
-      <div class="about-visual reveal">
-        <img id="aboutImg" alt="صورة تعريفية مؤقتة" loading="lazy">
-        <div class="about-badge">
-          <div><strong id="aboutYears">—</strong><span>سنة في السوق العقاري</span></div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="panel" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:28px">
+        <div>
+          <span class="kicker">عن المكتب</span>
+          <h2 style="font-size:clamp(21px,3vw,27px);margin:10px 0 8px" data-office="name">اسم المكتب</h2>
+          <p class="note" data-office="about" style="font-size:14.5px">مكتب عقاري متخصص في البيع والإيجار.</p>
+          <p class="note" style="margin-top:10px" data-office="address"></p>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <a class="btn btn-sand btn-sm" data-office="wa" href="#">واتساب</a>
+            <a class="btn btn-ghost btn-sm" href="about.html">اعرف أكتر</a>
+          </div>
         </div>
+        <div style="border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--paper-2);position:relative" id="aboutArt"></div>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="band">
-        <div>
-          <h2>عندك عقار عايز تبيعه أو تأجّره؟</h2>
-          <p>كلّمنا ونجهزلك عرض سعر واقعي، ونعرضه على المشترين الجاهزين.</p>
-        </div>
-        <div class="hero-acts">
-          <a class="btn btn-sand" data-wa href="#">اعرض عقارك</a>
-          <a class="btn btn-ghost" data-tel href="tel:+20100000000" style="border-color:rgba(255,255,255,.3);color:#F4F1EA">اتصال</a>
-        </div>
+      <div class="panel" style="text-align:center;padding:44px 24px;background:var(--ink);color:#fff;border:0">
+        <h2 style="font-size:clamp(22px,3.2vw,30px)">عندك عقار للبيع أو للإيجار؟</h2>
+        <p style="color:#B9C4CB;margin:10px auto 20px;max-width:46ch">ابعتلنا تفاصيله وأرقامك، وفريق البيع هيتواصل معاك.</p>
+        <a class="btn btn-sand" href="offer.html">اعرض عقارك</a>
       </div>
     </div>
   </section>
-</section>
-
-<!-- ============ العقارات ============ -->
-<section id="view-listings" hidden>
-  <div class="wrap" style="padding-top:34px">
-    <div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><span>العقارات</span></div>
-    <div class="sec-hd" style="margin-bottom:22px">
-      <div>
-        <div class="kicker">المعروض دلوقتي</div>
-        <h2>كل العقارات</h2>
-        <p>استخدم الفلتر توصل للعقار اللي يناسبك، ولو مش لاقي حاجة كلّمنا.</p>
-      </div>
-    </div>
-
-    <div class="filters">
-      <div class="chips" id="typeChips" role="group" aria-label="نوع العقار">
-        <button class="chip" type="button" data-type="" aria-pressed="true">كل الأنواع</button>
-        <button class="chip" type="button" data-type="شقة" aria-pressed="false">شقق</button>
-        <button class="chip" type="button" data-type="أرض" aria-pressed="false">أراضي</button>
-        <button class="chip" type="button" data-type="محل" aria-pressed="false">محلات</button>
-      </div>
-      <div class="chips" id="purposeChips" role="group" aria-label="الغرض">
-        <button class="chip" type="button" data-purpose="" aria-pressed="true">بيع وإيجار</button>
-        <button class="chip" type="button" data-purpose="للبيع" aria-pressed="false">للبيع</button>
-        <button class="chip" type="button" data-purpose="للإيجار" aria-pressed="false">للإيجار</button>
-      </div>
-      <div class="filter-row">
-        <div class="field">
-          <label for="f-region">المنطقة</label>
-          <select id="f-region"><option value="">كل المناطق</option></select>
-        </div>
-        <div class="field">
-          <label for="f-min">السعر من</label>
-          <input id="f-min" type="number" inputmode="numeric" min="0" step="50000" placeholder="من">
-        </div>
-        <div class="field">
-          <label for="f-max">السعر إلى</label>
-          <input id="f-max" type="number" inputmode="numeric" min="0" step="50000" placeholder="إلى">
-        </div>
-        <div class="field">
-          <label for="f-sort">الترتيب</label>
-          <select id="f-sort">
-            <option value="new">الأحدث</option>
-            <option value="low">السعر: من الأقل</option>
-            <option value="high">السعر: من الأعلى</option>
-            <option value="big">المساحة: الأكبر</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="results-bar">
-      <div aria-live="polite" id="resultsCount"><b>—</b> عقار</div>
-      <button class="link-reset" type="button" id="resetFilters">امسح الفلاتر</button>
-    </div>
-    <div class="grid" id="listingGrid"></div>
-    <div id="emptyState" hidden class="empty">
-      <h3>مفيش نتايج بالفلاتر دي</h3>
-      <p>جرّب توسّع نطاق السعر أو تغيّر المنطقة، أو كلّمنا وقولنا بتدور على إيه.</p>
-      <div class="hero-acts" style="justify-content:center">
-        <button class="btn btn-dark" type="button" id="emptyReset">امسح الفلاتر</button>
-        <a class="btn btn-wa" data-wa href="#">كلّمنا على واتساب</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ تفاصيل عقار ============ -->
-<section id="view-detail" hidden>
-  <div class="wrap detail" id="detailBody"></div>
-</section>
-
-<!-- ============ عن المكتب ============ -->
-<section id="view-about" hidden>
-  <div class="wrap" style="padding-top:34px">
-    <div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><span>عن المكتب</span></div>
-    <div class="about-grid">
-      <div>
-        <div class="kicker">من إحنا</div>
-        <h2 style="font-size:clamp(24px,3.2vw,36px);margin-bottom:16px">مكتب عقاري بيعمل الشغل كله، مش بيقف عند العرض</h2>
-        <p class="body" style="color:#41525C;margin-bottom:14px">المكتب بيديره <span data-site="fatherName" data-label="اسم الوالد">اسم الوالد</span>، وشغّال في بيع وإيجار الشقق والأراضي والمحلات في <span data-site="area" data-label="المنطقة">المنطقة</span> والمناطق اللي حواليها.</p>
-        <p class="body" style="color:#41525C;margin-bottom:14px">الطريقة بسيطة: بنسمع منك إنت عايز إيه بالظبط، بنختار عقارات تناسب طلبك، بنمشي نعاينها معاك، وبعدها بنفاوض ونجهّز الأوراق. مفيش عقار بنعرضه قبل ما نتأكد من وضعه.</p>
-        <p class="body" style="color:#41525C">ولو عندك عقار عايز تبيعه أو تأجّره، بنقيّمه بسعر السوق الحقيقي ونسوّقه للمشترين الجاهزين.</p>
-      </div>
-      <div class="about-visual">
-        <img id="aboutImg2" alt="صورة تعريفية مؤقتة" loading="lazy">
-        <div class="about-badge">
-          <div><strong data-site="officeName" data-label="اسم المكتب">اسم المكتب</strong><span>بيع · إيجار · تقييم عقارات</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="values">
-      <div class="value">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v6c0 4.2-2.9 7.3-7 8.5-4.1-1.2-7-4.3-7-8.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg></div>
-        <h3>عقار مضمون</h3>
-        <p>بنراجع أوراق العقار ووضعه القانوني قبل ما نعرضه. اللي بنقوله هو اللي هتلاقيه.</p>
-      </div>
-      <div class="value">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15V9m4 6V6m4 9v-4"/></svg></div>
-        <h3>سعر واقعي</h3>
-        <p>بنقيّم بسعر السوق الفعلي في المنطقة، وبنفاوض لصالحك، وبنقولك بصراحة لو السعر عالي.</p>
-      </div>
-      <div class="value">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
-        <h3>متابعة لحد الآخر</h3>
-        <p>من أول معاينة لحد التسليم، بنكون معاك في كل خطوة، وبنرد على تليفونك في نفس اليوم.</p>
-      </div>
-    </div>
-
-    <div class="band" style="margin-top:44px">
-      <div>
-        <h2>تعالى نتكلم عن العقار اللي في دماغك</h2>
-        <p>قولنا النوع والمنطقة والميزانية، وإحنا نرشحلك.</p>
-      </div>
-      <div class="hero-acts">
-        <a class="btn btn-sand" data-wa href="#">واتساب</a>
-        <a class="btn btn-ghost" href="#/listings" style="border-color:rgba(255,255,255,.3);color:#F4F1EA">شوف العقارات</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ اتصل بنا ============ -->
-<section id="view-contact" hidden>
-  <div class="wrap" style="padding-top:34px">
-    <div class="crumb"><a href="#/home">الرئيسية</a><span>/</span><span>اتصل بنا</span></div>
-    <div class="sec-hd" style="margin-bottom:24px">
-      <div>
-        <div class="kicker">تواصل</div>
-        <h2>كلّمنا في أي وقت</h2>
-        <p>أسرع طريقة واتساب. ولو تحب تكلّم، الرقم تحت — بنرد في نفس اليوم.</p>
-      </div>
-    </div>
-    <div class="contact-grid">
-      <div class="panel">
-        <h3>بيانات التواصل</h3>
-        <p class="lead">مكتب <span data-site="officeName" data-label="اسم المكتب">اسم المكتب</span></p>
-        <div class="contact-rows">
-          <a class="crow" data-tel href="tel:+20100000000">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></span>
-            <div><small>تليفون</small><strong data-phone-text dir="ltr" data-label="0100 000 0000">0100 000 0000</strong></div>
-          </a>
-          <a class="crow" data-wa href="#">
-            <span class="ico" style="background:#1FA855;color:#fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-3 .8.8-2.9-.2-.4A7.9 7.9 0 0 1 12 4zm-3.1 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2s.8 2.3 1 2.5c.1.2 1.6 2.6 4 3.5 2 .8 2.4.6 2.8.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.3-.3-.5-.3z"/></svg></span>
-            <div><small>واتساب</small><strong>ابعتلنا رسالة</strong></div>
-          </a>
-          <div class="crow" style="cursor:default">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <div><small>العنوان</small><strong data-site="address" data-label="العنوان بالتفصيل">العنوان بالتفصيل</strong></div>
-          </div>
-          <div class="crow" style="cursor:default">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-            <div><small>مواعيد الشغل</small><strong data-site="hours" data-label="السبت – الخميس · ١٠ ص – ٨ م">السبت – الخميس · ١٠ ص – ٨ م</strong></div>
-          </div>
-        </div>
-        <a class="btn btn-wa btn-block" data-wa href="#">كلّمنا على واتساب</a>
-      </div>
-
-      <div class="panel">
-        <h3>ابعتلنا طلبك</h3>
-        <p class="lead">اكتبلنا بتدور على إيه، والرسالة هتفتح على واتساب جاهزة.</p>
-        <form class="form-grid" id="leadForm">
-          <div class="two">
-            <div class="field"><label for="l-name">اسمك</label><input id="l-name" type="text" required placeholder="الاسم"></div>
-            <div class="field"><label for="l-phone">تليفونك</label><input id="l-phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx"></div>
-          </div>
-          <div class="two">
-            <div class="field"><label for="l-type">بتدور على</label>
-              <select id="l-type"><option>شقة</option><option>أرض</option><option>محل</option><option>عقار للبيع أو للتأجير</option></select>
-            </div>
-            <div class="field"><label for="l-budget">الميزانية (تقريبي)</label><input id="l-budget" type="text" placeholder="مثال: 3 مليون"></div>
-          </div>
-          <div class="field"><label for="l-msg">تفاصيل أكتر</label><textarea id="l-msg" placeholder="المنطقة، عدد الغرف، أي حاجة مهمة"></textarea></div>
-          <button class="btn btn-sand btn-block" type="submit">ابعت الطلب على واتساب</button>
-          <p class="form-note">مفيش قاعدة بيانات — الرسالة بتفتح على واتساب على طول.</p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="ftr">
   <div class="wrap ftr-in">
     <div>
-      <a class="brand" href="#/home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/><path d="M10 19.8v-5.2h4v5.2"/></svg></span>
-        <span class="brand-txt"><strong data-site="officeName" data-label="اسم المكتب">اسم المكتب</strong><small>عقارات</small></span>
-      </a>
-      <p class="desc">بيع وإيجار الشقق والأراضي والمحلات. معاينة، تفاوض، ومتابعة كاملة لحد العقد.</p>
+      <div class="brand" style="margin-bottom:12px">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/></svg></span>
+        <span class="brand-txt"><strong data-office="name">اسم المكتب</strong><small>عقارات</small></span>
+      </div>
+      <p class="note" style="color:#8FA0AA;max-width:34ch">بيع وإيجار الشقق والفيلات والمحلات والأراضي، بمتابعة كاملة من المعاينة لحد العقد.</p>
     </div>
     <div>
-      <h4>الموقع</h4>
-      <ul>
-        <li><a href="#/home">الرئيسية</a></li>
-        <li><a href="#/listings">العقارات</a></li>
-        <li><a href="#/about">عن المكتب</a></li>
-        <li><a href="#/contact">اتصل بنا</a></li>
-      </ul>
+      <h4>روابط</h4>
+      <div class="ftr-list">
+        <a href="listings.html">العقارات</a>
+        <a href="about.html">عن المكتب</a>
+        <a href="offer.html">عرض عقارك</a>
+      </div>
     </div>
     <div>
       <h4>تواصل</h4>
-      <ul>
-        <li><a data-tel href="tel:+20100000000" data-phone-text dir="ltr" data-label="0100 000 0000">0100 000 0000</a></li>
-        <li><a data-wa href="#">واتساب</a></li>
-        <li><span data-site="area" data-label="المنطقة">المنطقة</span></li>
-        <li><span data-site="hours" data-label="السبت – الخميس · ١٠ ص – ٨ م">السبت – الخميس · ١٠ ص – ٨ م</span></li>
-      </ul>
+      <div class="ftr-list">
+        <a data-office="phone" href="tel:">اتصال</a>
+        <a data-office="wa" href="#">واتساب</a>
+        <a data-office="email" href="#">البريد</a>
+        <span data-office="address" class="note" style="color:#8FA0AA"></span>
+      </div>
     </div>
   </div>
   <div class="wrap ftr-bot">
-    <span>© <span id="year">2026</span> <span data-site="officeName" data-label="اسم المكتب">اسم المكتب</span> — كل الحقوق محفوظة</span>
-    <span class="ftr-note">نسخة تجريبية: الأسماء والأرقام والصور مؤقتة</span>
+    <span>© <span id="yr"></span> <span data-office="name">اسم المكتب</span> — كل الحقوق محفوظة</span>
+    <a href="dashboard/" style="color:#8FA0AA">دخول الموظفين</a>
   </div>
 </footer>
 
-<div class="mcta" id="mcta" hidden>
-  <a class="btn btn-ghost" data-tel href="tel:+20100000000">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
-    اتصال
-  </a>
-  <a class="btn btn-wa" id="mctaWa" href="#">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 2a7.9 7.9 0 1 1-4 14.7l-.4-.2-3 .8.8-2.9-.2-.4A7.9 7.9 0 0 1 12 4z"/></svg>
-    واتساب
-  </a>
-</div>
+<script type="module">
+import { sb, bootOffice, nav, TYPES, TYPE_ORDER, PURPOSES, cardHTML } from './assets/core.js';
+nav();
+document.getElementById('yr').textContent = new Date().getFullYear();
+const office = await bootOffice();
+if (office.tagline) document.getElementById('heroLead').textContent = office.tagline;
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+// search selects
+const tSel = document.getElementById('sType');
+TYPE_ORDER.forEach(t => tSel.insertAdjacentHTML('beforeend', `<option value="${t}">${TYPES[t]}</option>`));
+
+// data
+const { data: rows } = await sb.from('listings')
+  .select('*').in('status', ['published', 'sold'])
+  .order('featured', { ascending: false }).order('created_at', { ascending: false }).limit(60);
+const list = rows || [];
+
+const areas = [...new Set(list.map(l => (l.area || '').trim()).filter(Boolean))].sort();
+const aSel = document.getElementById('sArea');
+areas.forEach(a => aSel.insertAdjacentHTML('beforeend', `<option value="${a}">${a}</option>`));
+
+const published = list.filter(l => l.status === 'published').length;
+const sold = list.filter(l => l.status === 'sold').length;
+document.getElementById('heroStats').innerHTML = `
+  <div><b>${published}</b><span>عقار معروض</span></div>
+  <div><b>${areas.length || 1}</b><span>منطقة</span></div>
+  <div><b>${sold}</b><span>عقار اتباع</span></div>`;
+
+const feat = list.filter(l => l.status === 'published').slice(0, 6);
+const grid = document.getElementById('featured');
+if (!feat.length) {
+  document.getElementById('featuredEmpty').hidden = false;
+  document.getElementById('featuredEmpty').innerHTML = '<div class="empty"><b>لسه مفيش عقارات منشورة</b>أول ما نضيف عقارات هتظهر هنا.</div>';
+} else grid.innerHTML = feat.map(cardHTML).join('');
+
+document.getElementById('aboutArt').innerHTML = `<div class="ph">${''}</div>
+  <svg viewBox="0 0 400 300" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+    <g fill="none" stroke="#BE9750" stroke-width="1.2" opacity=".65">
+      <path d="M40 300V170h60v-30h40v160M140 300V120h70v180M210 300V190h60v-40h50v150"/>
+      <path d="M60 200h20M60 230h20M160 150h30M160 190h30M230 220h30M230 250h30"/>
+    </g>
+  </svg>`;
+
+document.getElementById('homeSearch').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p = new URLSearchParams();
+  const put = (k, v) => { if (v) p.set(k, v); };
+  put('purpose', document.getElementById('sPurpose').value);
+  put('type', tSel.value);
+  put('area', aSel.value);
+  put('max', document.getElementById('sMax').value);
+  location.href = 'listings.html' + (p.toString() ? '?' + p : '');
+});
+</script>
 </body>
 </html>

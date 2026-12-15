@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عقار — {office}</title>
+<meta name="theme-color" content="#0E1A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E1A22'/%3E%3Cpath d='M5 12.2 12 6l7 6.2M7.4 11.2V19h9.2v-7.8' fill='none' stroke='%23BE9750' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تخطى إلى المحتوى</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="الرئيسية">
+      <span class="brand-mark" data-office="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/><path d="M10 19.8v-5.2h4v5.2"/></svg></span>
+      <span class="brand-txt"><strong data-office="name">اسم المكتب</strong><small>عقارات</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="أقسام الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="listings.html">العقارات</a>
+      <a href="about.html">عن المكتب</a>
+      <a href="offer.html">عرض عقارك</a>
+    </nav>
+    <a class="btn btn-sand btn-sm hdr-cta" data-office="phone" href="tel:">اتصل بينا</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap detail" id="detail">
+    <div class="empty"><b>بنجهّز الصفحة…</b></div>
+  </div>
+  <section class="sec-tight" id="similarSec" hidden>
+    <div class="wrap">
+      <div class="sec-hd"><div><h2 style="font-size:22px">عقارات مشابهة</h2></div><a class="link-more" href="listings.html">كل العقارات</a></div>
+      <div class="grid" id="similar"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-bot" style="border:0;margin:0;padding:0">
+    <span>© <span id="yr"></span> <span data-office="name">اسم المكتب</span></span>
+    <a href="dashboard/" style="color:#8FA0AA">دخول الموظفين</a>
+  </div>
+</footer>
+
+<script type="module">
+import { sb, bootOffice, nav, TYPES, PURPOSES, money, esc, priceLabel, telHref, waHref, typeIcon, cardHTML, fmtDate } from './assets/core.js';
+nav();
+document.getElementById('yr').textContent = new Date().getFullYear();
+const office = await bootOffice();
+
+const id = new URLSearchParams(location.search).get('id');
+const box = document.getElementById('detail');
+
+if (!id) { box.innerHTML = `<div class="empty"><b>العقار مش موجود</b><a class="btn btn-sand btn-sm" href="listings.html" style="margin-top:14px">كل العقارات</a></div>`; }
+else {
+  const { data: l } = await sb.from('listings').select('*').eq('id', id).maybeSingle();
+  if (!l || !['published', 'sold'].includes(l.status)) {
+    box.innerHTML = `<div class="empty"><b>العقار مش موجود أو اتشال</b><a class="btn btn-sand btn-sm" href="listings.html" style="margin-top:14px">كل العقارات</a></div>`;
+  } else {
+    render(l);
+    sb.rpc('bump_views', { p_id: id }).then(() => {}, () => {});
+    similar(l);
+  }
+}
+
+function render(l) {
+  document.title = l.title + ' — ' + (office.name || 'عقارات');
+  const imgs = (l.images || []).filter(Boolean);
+  const sold = l.status === 'sold';
+  const specs = [
+    l.size_m2 ? ['المساحة', Number(l.size_m2) + ' م²'] : null,
+    l.bedrooms ? ['غرف النوم', l.bedrooms] : null,
+    l.bathrooms ? ['الحمامات', l.bathrooms] : null,
+    l.floor ? ['الدور', l.floor] : null,
+    l.finishing ? ['التشطيب', l.finishing] : null,
+    l.area ? ['المنطقة', l.area] : null
+  ].filter(Boolean);
+
+  const feats = (l.features || []).filter(Boolean);
+
+  box.innerHTML = `
+    <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><a href="listings.html">العقارات</a><span>/</span><span>${esc(l.code || '')}</span></div>
+    <div class="detail-grid">
+      <div>
+        <div class="gal-main" id="galMain">
+          ${imgs.length ? `<img id="galImg" src="${esc(imgs[0])}" alt="${esc(l.title)}">` : `<div class="ph">${typeIcon(l.property_type)}</div>`}
+          ${sold ? `<span class="badge badge-sold" style="top:14px;inset-inline-start:14px">تم البيع</span>` : ''}
+        </div>
+        ${imgs.length > 1 ? `<div class="gal-thumbs" id="thumbs">${imgs.map((u, i) => `<button data-i="${i}" aria-current="${i === 0}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}
+
+        <div class="panel" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <span class="card-type">${TYPES[l.property_type]} · ${PURPOSES[l.purpose]}${l.code ? ' · ' + esc(l.code) : ''}</span>
+              <h1>${esc(l.title)}</h1>
+              <div class="card-meta">${l.area ? `<span>${esc(l.area)}</span>` : ''}${l.city ? `<span>${esc(l.city)}</span>` : ''}${l.address ? `<span>${esc(l.address)}</span>` : ''}</div>
+            </div>
+            <div style="text-align:left">
+              <div class="price" style="font-size:24px">${priceLabel(l)}</div>
+              <div class="note">${sold ? 'العقار ده اتباع' : 'السعر قابل للتفاوض'}</div>
+            </div>
+          </div>
+
+          ${specs.length ? `<div class="specs">${specs.map(([k, v]) => `<div class="spec"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+
+          ${l.description ? `<div style="margin-top:20px"><h3 style="font-size:17px;margin-bottom:8px">تفاصيل العقار</h3><p style="color:var(--ink-3);white-space:pre-line">${esc(l.description)}</p></div>` : ''}
+
+          ${feats.length ? `<div style="margin-top:18px"><h3 style="font-size:17px;margin-bottom:10px">مميزات</h3><div class="chips" style="flex-wrap:wrap;overflow:visible">${feats.map(f => `<span class="chip" style="cursor:default">${esc(f)}</span>`).join('')}</div></div>` : ''}
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <div class="agent">
+            <div class="agent-av">${esc((l.agent_name || office.name || 'ع').trim().charAt(0))}</div>
+            <div>
+              <div class="agent-name">${esc(l.agent_name || office.name || 'فريق البيع')}</div>
+              <div class="agent-role">المسؤول عن العقار</div>
+            </div>
+          </div>
+          <div class="agent-acts">
+            <a class="btn btn-dark" href="${telHref(l.agent_phone || office.phone || '')}">اتصال</a>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="${waHref(l.agent_phone || office.whatsapp || office.phone || '', 'السلام عليكم، بستفسر عن عقار ' + (l.code || '') + ' — ' + l.title)}">واتساب</a>
+          </div>
+          ${l.agent_phone ? `<p class="note" style="margin-top:12px;text-align:center" dir="ltr">${esc(l.agent_phone)}</p>` : `<p class="note" style="margin-top:12px;text-align:center">الرقم هيتحدّث قريبًا</p>`}
+          <p class="note" style="margin-top:14px;border-top:1px solid var(--line-2);padding-top:12px">المعاينة بموعد مسبق. اتصل أو ابعت واتساب ونظبطلك ميعاد.</p>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size:16px;margin-bottom:4px">اطلب معاينة</h3>
+          <p class="note" style="margin-bottom:12px">سيب رقمك وفريق البيع هيكلمك.</p>
+          <form id="leadForm" style="display:grid;gap:10px">
+            <div class="field"><label for="n">الاسم</label><input id="n" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="p">الموبايل</label><input id="p" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+            <div class="field"><label for="m">ملاحظة (اختياري)</label><textarea id="m" name="message" style="min-height:78px" placeholder="مثال: عايز أعاين السبت"></textarea></div>
+            <button class="btn btn-sand btn-block" type="submit">ابعت الطلب</button>
+            <div id="leadMsg"></div>
+          </form>
+        </div>
+      </aside>
+    </div>`;
+
+  const thumbs = document.getElementById('thumbs');
+  if (thumbs) thumbs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.getElementById('galImg').src = imgs[+b.dataset.i];
+    thumbs.querySelectorAll('button').forEach(x => x.setAttribute('aria-current', x === b ? 'true' : 'false'));
+  });
+
+  document.getElementById('leadForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button');
+    const msg = document.getElementById('leadMsg');
+    btn.disabled = true;
+    const { error } = await sb.from('enquiries').insert({
+      kind: 'inquiry', listing_id: l.id,
+      name: f.name.value.trim(), phone: f.phone.value.trim(), message: f.message.value.trim()
+    });
+    btn.disabled = false;
+    if (error) { msg.innerHTML = `<div class="alert alert-err">مش عارفين نبعت دلوقتي. جرّب تاني أو اتصل بينا.</div>`; return; }
+    f.reset();
+    msg.innerHTML = `<div class="alert alert-ok">وصلنا طلبك. هنكلمك على ${esc(f.phone.value || '')} في أقرب وقت.</div>`;
+  });
+}
+
+async function similar(l) {
+  const { data } = await sb.from('listings').select('*').eq('status', 'published')
+    .eq('property_type', l.property_type).neq('id', l.id).limit(3);
+  if (!data || !data.length) return;
+  document.getElementById('similarSec').hidden = false;
+  document.getElementById('similar').innerHTML = data.map(cardHTML).join('');
+}
+</script>
+</body>
+</html>

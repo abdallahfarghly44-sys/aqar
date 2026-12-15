@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — {office}</title>
+<meta name="theme-color" content="#0E1A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="dash.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E1A22'/%3E%3Cpath d='M5 12.2 12 6l7 6.2M7.4 11.2V19h9.2v-7.8' fill='none' stroke='%23BE9750' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body class="dash">
+
+<div id="boot" class="auth"><div class="auth-card" style="text-align:center"><p class="note">لحظة…</p></div></div>
+
+<!-- ============ login ============ -->
+<div id="view-auth" class="auth" hidden>
+  <div class="auth-card">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/></svg></span>
+      <span class="brand-txt"><strong data-office="name">اسم المكتب</strong><small>لوحة التحكم</small></span>
+    </a>
+    <h1>تسجيل الدخول</h1>
+    <p class="note">دخول للموظفين فقط</p>
+    <form id="loginForm">
+      <div class="field"><label for="li-email">البريد الإلكتروني</label><input id="li-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="li-pass">كلمة السر</label><input id="li-pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-sand btn-block" type="submit">دخول</button>
+      <div id="loginMsg"></div>
+    </form>
+    <div class="muted-line"><button class="link-btn" id="toForgot" type="button">نسيت كلمة السر؟</button></div>
+    <div class="muted-line">معندكش حساب؟ <button class="link-btn" id="toSignup" type="button">اطلب حساب</button></div>
+  </div>
+</div>
+
+<!-- ============ forgot ============ -->
+<div id="view-forgot" class="auth" hidden>
+  <div class="auth-card">
+    <h1>نسيت كلمة السر</h1>
+    <p class="note">اكتب بريدك وهنبعتلك لينك تعمل بيه كلمة سر جديدة.</p>
+    <form id="forgotForm">
+      <div class="field"><label for="fp-email">البريد الإلكتروني</label><input id="fp-email" type="email" required></div>
+      <button class="btn btn-dark btn-block" type="submit">ابعت اللينك</button>
+      <div id="forgotMsg"></div>
+    </form>
+    <div class="muted-line"><button class="link-btn" data-back>رجوع</button></div>
+  </div>
+</div>
+
+<!-- ============ signup ============ -->
+<div id="view-signup" class="auth" hidden>
+  <div class="auth-card">
+    <h1>طلب حساب</h1>
+    <p class="note">الحساب بيتفعّل بعد موافقة المدير.</p>
+    <form id="signupForm">
+      <div class="field"><label for="su-name">الاسم</label><input id="su-name" required autocomplete="name"></div>
+      <div class="field"><label for="su-phone">الموبايل</label><input id="su-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="su-email">البريد الإلكتروني</label><input id="su-email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="su-pass">كلمة السر</label><input id="su-pass" type="password" minlength="8" required autocomplete="new-password"></div>
+      <button class="btn btn-sand btn-block" type="submit">إنشاء الحساب</button>
+      <div id="signupMsg"></div>
+    </form>
+    <div class="muted-line"><button class="link-btn" data-back>رجوع</button></div>
+  </div>
+</div>
+
+<!-- ============ set new password (recovery link) ============ -->
+<div id="view-recover" class="auth" hidden>
+  <div class="auth-card">
+    <h1>كلمة سر جديدة</h1>
+    <p class="note">اختار كلمة سر جديدة لحسابك.</p>
+    <form id="recoverForm">
+      <div class="field"><label for="rc-pass">كلمة السر الجديدة</label><input id="rc-pass" type="password" minlength="8" required autocomplete="new-password"></div>
+      <div class="field"><label for="rc-pass2">تأكيد كلمة السر</label><input id="rc-pass2" type="password" minlength="8" required autocomplete="new-password"></div>
+      <button class="btn btn-sand btn-block" type="submit">حفظ</button>
+      <div id="recoverMsg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ pending ============ -->
+<div id="view-pending" class="auth" hidden>
+  <div class="auth-card" style="text-align:center">
+    <h1 style="margin-bottom:8px">حسابك مستني موافقة</h1>
+    <p class="note">الحساب اتعمل، بس لسه محتاج المدير يفعّله ويحدد صلاحياته. كلّم عبدالله.</p>
+    <button class="btn btn-ghost btn-block" id="pendingOut">خروج</button>
+  </div>
+</div>
+
+<!-- ============ app ============ -->
+<div id="view-app" hidden>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/></svg></span>
+        <span class="brand-txt"><strong data-office="name">اسم المكتب</strong><small>لوحة التحكم</small></span>
+      </a>
+      <div class="top-right">
+        <div class="who"><b id="whoName">—</b><span id="whoRole">—</span></div>
+        <a class="icon-btn" href="../index.html" title="الموقع" aria-label="الموقع">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4l-9 9M10 5H5v14h14v-5"/></svg>
+        </a>
+        <button class="icon-btn" id="logout" title="خروج" aria-label="خروج">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 17l5-5-5-5M20 12H9M12 20H5V4h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="wrap tabs-in" role="tablist">
+      <button class="tab" role="tab" data-tab="listings" aria-selected="true">العقارات</button>
+      <button class="tab" role="tab" data-tab="enquiries" aria-selected="false">الطلبات <span class="n" id="nEnq" hidden>0</span></button>
+      <button class="tab" role="tab" data-tab="office" aria-selected="false" id="tabOfficeBtn">المكتب</button>
+      <button class="tab" role="tab" data-tab="users" aria-selected="false" id="tabUsersBtn">المستخدمون</button>
+      <button class="tab" role="tab" data-tab="account" aria-selected="false">حسابي</button>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <section id="tab-listings" role="tabpanel"></section>
+    <section id="tab-enquiries" role="tabpanel" hidden></section>
+    <section id="tab-office" role="tabpanel" hidden></section>
+    <section id="tab-users" role="tabpanel" hidden></section>
+    <section id="tab-account" role="tabpanel" hidden></section>
+  </div>
+</div>
+
+<script type="module" src="dash.js?v=1"></script>
+</body>
+</html>
