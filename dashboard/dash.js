@@ -1,4 +1,4 @@
-import { sb, TYPES, TYPE_ORDER, PURPOSES, STATUS, esc, money, applyOffice, getOffice } from '../assets/core.js';
+import { sb, TYPES, TYPE_ORDER, PURPOSES, STATUS, esc, money, applyOffice, getOffice } from '../assets/core.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
