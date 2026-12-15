@@ -349,7 +349,7 @@ textarea:focus{border-color:var(--sand);background:#fff;outline:none}
   border:1px solid var(--line);
 }
 .hv-badge svg{width:22px;height:22px;color:var(--sand);flex:0 0 auto}
-.hv-badge strong{display:block;font-family:var(--f-head);font-size:13.5px;white-space:nowrap}
+.hv-badge strong{display:block;font-family:var(--f-head);font-size:13.5px;white-space:nowrap;color:var(--ink)}
 .hv-badge span{font-size:11.5px;color:var(--muted);white-space:nowrap}
 @media (min-width:1001px){
   .hero-grid{grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
