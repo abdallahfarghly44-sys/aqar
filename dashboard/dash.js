@@ -61,6 +61,7 @@ async function loadMe() {
   $('#tabOfficeBtn').hidden = !can('manageOffice');
   $('#tabUsersBtn').hidden = !can('users');
   $('#nEnq').hidden = !can('enquiries');
+  $('#tabEnqBtn').hidden = !can('enquiries');
   await loadListings();
   if (can('enquiries')) loadEnquiries();
   if (can('users')) loadPeople();
@@ -136,7 +137,9 @@ $$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
 
 /* ---------------- listings ---------------- */
 async function loadListings() {
-  const { data, error } = await sb.from('listings').select('*').order('created_at', { ascending: false });
+  let q = sb.from('listings').select('*').order('created_at', { ascending: false });
+  if (!can('allListings')) q = q.eq('agent_id', me.id);
+  const { data, error } = await q;
   if (error) { toast(arError(error.message)); return; }
   listings = data || [];
 }
