@@ -254,12 +254,12 @@ p{margin:0}
 
 /* ============ editorial hero (home) ============ */
 
-.hero{min-height:88vh;display:block;padding:0}
+.hero{min-height:88vh;display:block;padding:0;margin-top:0}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(10,19,28,.42);z-index:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:2;background:
   linear-gradient(285deg,rgba(9,17,25,.96) 0%,rgba(9,17,25,.88) 30%,rgba(9,17,25,.60) 58%,rgba(9,17,25,.34) 80%,rgba(9,17,25,.24) 100%)}
-.hero-in{position:relative;z-index:4;display:flex;align-items:center;min-height:88vh;padding-block:120px 190px}
+.hero-in{position:relative;z-index:4;display:flex;align-items:center;min-height:88vh;padding-block:70px 180px}
 .hero-txt{max-width:min(620px,42vw);margin-inline-start:0;margin-inline-end:auto;text-align:right}
 .micro{display:inline-block;font-family:var(--f-head);font-weight:300;font-size:11.5px;letter-spacing:.42em;
   color:var(--gold);margin-bottom:26px;text-transform:uppercase}
@@ -305,8 +305,8 @@ p{margin:0}
   .logo-ar{font-size:18px}
   .logo-en{font-size:8.5px;letter-spacing:.28em}
   .burger{width:36px;height:36px;border-radius:9px}
-  .hero{min-height:86vh}
-  .hero-in{min-height:86vh;padding-block:88px 250px;align-items:flex-end}
+  .hero{min-height:84vh}
+  .hero-in{min-height:86vh;padding-block:44px 232px;align-items:flex-end}
   .hero-bg{object-position:44% 56%}
   .hero h1{font-size:clamp(30px,8.4vw,40px);line-height:1.24}
   .micro{font-size:10px;letter-spacing:.3em;margin-bottom:14px}
