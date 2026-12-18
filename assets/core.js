@@ -159,3 +159,14 @@ export async function getTeam() {
 }
 
 export const fmtDate = (s) => new Date(s).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/* quiet motion: fade/rise on scroll */
+export function reveal() {
+  const els = document.querySelectorAll('.card, .sec-head, .panel, .type, .member, .why-item');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  els.forEach((e, i) => { e.classList.add('reveal'); e.style.transitionDelay = (Math.min(i, 6) * 40) + 'ms'; io.observe(e); });
+}
+const revealObserver = true;

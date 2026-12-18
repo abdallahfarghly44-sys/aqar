@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23263747'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%23C3AE8A' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body class="home">
@@ -158,10 +158,11 @@
   </div>
 </footer>
 <script type="module">
-import { sb, bootOffice, nav, TYPES, TYPE_ORDER, cardHTML, esc, ICON, typeIcon } from './assets/core.js?v=3';
+import { sb, bootOffice, nav, TYPES, TYPE_ORDER, cardHTML, esc, ICON, typeIcon, reveal } from './assets/core.js?v=4';
 nav();
 document.getElementById('yr').textContent = new Date().getFullYear();
 const office = await bootOffice();
+reveal();
 if (office.tagline) document.querySelector('.hero-txt p').textContent = office.tagline;
 
 const tSel = document.getElementById('sType');
@@ -186,7 +187,7 @@ if (!shown.length) {
   const e = document.getElementById('listEmpty');
   e.hidden = false;
   e.innerHTML = '<div class="empty"><b>لسه مفيش عقارات منشورة</b>أول ما نضيف عقارات هتظهر هنا.</div>';
-} else document.getElementById('homeList').innerHTML = shown.map(cardHTML).join('');
+} else { document.getElementById('homeList').innerHTML = shown.map(cardHTML).join(''); reveal(); }
 
 const { data: team } = await sb.from('team_public').select('*').order('sort_order').limit(4);
 if (team && team.length) {
