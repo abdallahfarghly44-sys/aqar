@@ -166,7 +166,7 @@ function renderListings() {
     </div>
     <div class="stats">
       <div class="stat"><b>${listings.length}</b><span>إجمالي</span></div>
-      <div class="stat"><b>${pub}</b><span>منشور</span></div>
+      <div class="stat"><b>${pub}</b><span>متاح</span></div>
       <div class="stat"><b>${draft}</b><span>مسودة</span></div>
       <div class="stat"><b>${sold}</b><span>تم البيع</span></div>
     </div>
