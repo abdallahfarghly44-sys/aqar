@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=37">
+<link rel="stylesheet" href="assets/site.css?v=38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body class="home">
@@ -204,9 +204,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const office = await bootOffice();
 reveal();
 if (office.tagline) document.querySelector('.hero-sub').textContent = office.tagline;
-const FAN = [['apartment','شقة'],['villa','فيلا'],['shop','محل تجاري'],['land','أرض'],['commercial,office','عقار تجاري أو إداري']];
+const FAN = [['apartment','شقة','شقة'],['villa','فيلا','فيلا'],['shop','محل تجاري','محل'],['land','أرض','أرض'],['commercial,office','عقار تجاري أو إداري','إداري']];
 const fanWrap = document.getElementById('fanItems');
-if (fanWrap) fanWrap.innerHTML = FAN.map(([t, l]) => `<a class="fan-item" href="listings.html?type=${t}"><span class="fi-ico">${typeIcon(t.split(',')[0])}</span><span class="fi-lbl">${l}</span></a>`).join('');
+if (fanWrap) fanWrap.innerHTML = FAN.map(([t, l, sh]) => `<a class="fan-item" href="listings.html?type=${t}"><span class="fi-ico">${typeIcon(t.split(',')[0])}</span><span class="fi-lbl"><span class="lbl-l">${l}</span><span class="lbl-s">${sh}</span></span></a>`).join('');
 /* hairline connectors: pawn base -> top centre of each icon */
 const fanSvg = document.querySelector('.fan-links'), fanPawn = document.querySelector('.fan-pawn');
 function drawFanLinks(){
