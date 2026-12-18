@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23263747'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%23C3AE8A' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -63,6 +63,16 @@
     </form>
   </div>
 
+  <section class="sec" id="listingsSec" style="padding-top:46px">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:26px"><span class="kicker">العقارات</span><h2>عقارات متاحة الآن</h2>
+        <p id="listCount">…</p></div>
+      <div class="grid" id="homeList"></div>
+      <div id="listEmpty" hidden></div>
+      <div style="text-align:center;margin-top:28px"><a class="link-more" href="listings.html">شوف كل العقارات ←</a></div>
+    </div>
+  </section>
+
   <section class="trust">
     <div class="wrap trust-in">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg> تعامل موثوق</div>
@@ -72,29 +82,10 @@
     </div>
   </section>
 
-  <section class="sec" id="featuredSec">
-    <div class="wrap">
-      <div class="sec-head"><span class="kicker">مختارة</span><h2>عقارات مميزة</h2>
-        <p>اختيارنا من أفضل ما هو معروض عندنا الآن.</p></div>
-      <div class="grid" id="featured"></div>
-      <div id="featuredEmpty" hidden></div>
-      <div style="text-align:center;margin-top:30px"><a class="link-more" href="listings.html">شوف كل العقارات ←</a></div>
-    </div>
-  </section>
-
   <section class="sec-tight" style="background:#fff;border-block:1px solid var(--line)">
     <div class="wrap">
       <div class="sec-head"><span class="kicker">أنواع العقارات</span><h2>بتدور على إيه؟</h2></div>
       <div class="types" id="types"></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><span class="kicker">أحدث</span><h2>أحدث العقارات</h2>
-        <p>آخر ما أضافه فريقنا.</p></div>
-      <div class="grid" id="latest"></div>
-      <div id="latestEmpty" hidden></div>
     </div>
   </section>
 
@@ -201,16 +192,15 @@ document.getElementById('types').innerHTML = TYPE_ORDER.map(t =>
   `<a class="type" href="listings.html?type=${t}">${typeIcon(t)}<span>${TYPES[t]}</span></a>`
 ).join('');
 
-const featured = list.filter(l => l.featured).slice(0, 3);
-const latest = list.slice(0, 6);
-const fill = (id, arr, emptyId) => {
-  const el = document.getElementById(id);
-  if (!arr.length) { const e = document.getElementById(emptyId); if (e) { e.hidden = false; e.innerHTML = '<div class="empty"><b>لسه مفيش عقارات منشورة</b>أول ما نضيف عقارات هتظهر هنا.</div>'; } return; }
-  el.innerHTML = arr.map(cardHTML).join('');
-};
-if (featured.length) fill('featured', featured, 'featuredEmpty');
-else { document.getElementById('featuredSec').hidden = true; }
-fill('latest', latest, 'latestEmpty');
+const feat = list.filter(l => l.featured);
+const rest = list.filter(l => !l.featured);
+const shown = [...feat, ...rest].slice(0, 9);
+document.getElementById('listCount').textContent = list.length ? `${list.length} عقار متاح الآن` : 'مفيش عقارات منشورة';
+if (!shown.length) {
+  const e = document.getElementById('listEmpty');
+  e.hidden = false;
+  e.innerHTML = '<div class="empty"><b>لسه مفيش عقارات منشورة</b>أول ما نضيف عقارات هتظهر هنا.</div>';
+} else document.getElementById('homeList').innerHTML = shown.map(cardHTML).join('');
 
 const { data: team } = await sb.from('team_public').select('*').order('sort_order').limit(4);
 if (team && team.length) {
