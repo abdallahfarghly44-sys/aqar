@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=26">
+<link rel="stylesheet" href="assets/site.css?v=27">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body class="home">
@@ -57,20 +57,22 @@
       <p class="hero-sub">شقق وفيلات وأراضي للبيع والإيجار، بتفاصيل واضحة ورقم المسؤول عن كل عقار.</p>
 
       <div class="fan">
-        <svg class="fan-rays" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+        <img class="fan-pawn" src="assets/hero-pawn.svg?v=4" alt="">
+        <svg class="fan-rays" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="rayFade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#7E6034" stop-opacity=".26"/>
-              <stop offset=".55" stop-color="#7E6034" stop-opacity=".13"/>
-              <stop offset="1" stop-color="#7E6034" stop-opacity="0"/>
+              <stop offset="1" stop-color="#7E6034" stop-opacity=".14"/>
             </linearGradient>
           </defs>
-          <g stroke="url(#rayFade)" stroke-width="1">
-            <path d="M500 0 L100 200"/><path d="M500 0 L300 200"/><path d="M500 0 L500 200"/>
-            <path d="M500 0 L700 200"/><path d="M500 0 L900 200"/>
+          <g fill="url(#rayFade)">
+            <polygon points="492,0 508,0 146,100 54,100"/>
+            <polygon points="492,0 508,0 346,100 254,100"/>
+            <polygon points="492,0 508,0 546,100 454,100"/>
+            <polygon points="492,0 508,0 746,100 654,100"/>
+            <polygon points="492,0 508,0 946,100 854,100"/>
           </g>
         </svg>
-        <img class="fan-pawn" src="assets/hero-pawn.svg?v=3" alt="">
         <div class="fan-items" id="fanItems"></div>
       </div>
 
