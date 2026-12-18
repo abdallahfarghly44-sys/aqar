@@ -204,16 +204,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const office = await bootOffice();
 reveal();
 if (office.tagline) document.querySelector('.hero-sub').textContent = office.tagline;
-/* phone: drop the hero contact strip when nothing in it is visible (dead space) */
-const heroFootEl = document.getElementById('heroFoot');
-function fitHeroFoot(){
-  if (!heroFootEl) return;
-  heroFootEl.hidden = false;
-  const any = [...heroFootEl.querySelectorAll('a,span')].some(el => el.getClientRects().length > 0 && el.textContent.trim());
-  heroFootEl.hidden = window.innerWidth <= 560 && !any;
-}
-fitHeroFoot();
-addEventListener('resize', fitHeroFoot);
 const FAN = [['apartment','شقة','شقة'],['villa','فيلا','فيلا'],['shop','محل تجاري','محل'],['land','أرض','أرض'],['commercial,office','عقار تجاري أو إداري','إداري']];
 const fanWrap = document.getElementById('fanItems');
 if (fanWrap) fanWrap.innerHTML = FAN.map(([t, l, sh]) => `<a class="fan-item" href="listings.html?type=${t}"><span class="fi-ico">${typeIcon(t.split(',')[0])}</span><span class="fi-lbl"><span class="lbl-l">${l}</span><span class="lbl-s">${sh}</span></span></a>`).join('');
