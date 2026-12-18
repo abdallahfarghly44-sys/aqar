@@ -66,9 +66,10 @@ p{margin:0}
   .burger{display:grid}
   .hdr-in{height:66px;gap:12px}
   .nav{inset-block-start:66px}
-  .logo{margin-inline-start:auto;order:2}
-  .burger{order:1;margin:0}
-  .hdr-cta{order:3;margin:0}
+  .logo{order:1;margin:0}
+  .hdr-cta{order:2;margin-inline-start:auto}
+  .hdr-cta .btn-line{display:none}
+  .burger{order:3;margin:0}
 }
 
 /* ---------- hero ---------- */
