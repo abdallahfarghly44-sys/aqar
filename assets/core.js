@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { CFG } from './config.js?v=3';
+import { CFG } from './config.js?v=4';
 
 export const sb = createClient(CFG.url, CFG.key, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -99,6 +99,8 @@ export async function getOffice(force = false) {
 export function applyOffice(o) {
   document.querySelectorAll('[data-office="name"]').forEach(el => { el.textContent = o.name || ''; });
   document.querySelectorAll('[data-office="nameEn"]').forEach(el => { el.textContent = o.logo_en || 'REAL ESTATE'; });
+  document.querySelectorAll('[data-office="heroEn"]').forEach(el => { el.textContent = o.hero_name_en || o.logo_en || ''; });
+  document.querySelectorAll('[data-office="heroWords"]').forEach(el => { el.textContent = o.hero_words || ''; });
   document.title = document.title.replace('{office}', o.name || '');
   document.querySelectorAll('[data-office="logo"]').forEach(el => {
     if (o.logo_url) el.innerHTML = `<img src="${esc(o.logo_url)}" alt="${esc(o.name || '')}">`;

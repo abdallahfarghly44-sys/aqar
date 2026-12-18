@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>عقارات للبيع والإيجار — {office}</title>
 <meta name="description" content="شقق وفيلات ومحلات وأراضي للبيع والإيجار بصور وتفاصيل واضحة ورقم المسؤول عن كل عقار.">
-<meta name="theme-color" content="#263747">
+<meta name="theme-color" content="#F5F3EE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="عقارات للبيع والإيجار — {office}">
 <meta property="og:description" content="شقق وفيلات ومحلات وأراضي للبيع والإيجار بصور وتفاصيل واضحة ورقم المسؤول عن كل عقار.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23263747'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%23C3AE8A' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body class="home">
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
@@ -42,15 +42,17 @@
 <main id="main">
 
   <section class="hero">
-    <img class="hero-bg" id="heroBg" src="https://leaxwbpuozdtcxzhuofj.supabase.co/storage/v1/object/public/media/demo/d4.jpg" alt="">
+    <div class="hero-bgline" id="heroLine"></div>
     <div class="hero-in wrap">
       <div class="hero-txt">
-        <span class="micro">WELCOME — <span data-office="nameEn">REAL ESTATE</span></span>
+        <span class="hero-en" data-office="heroEn">AL MANASSA REAL ESTATE</span>
+        <div class="hero-rule"></div>
+        <span class="hero-words" data-office="heroWords">ابحث · اعرض · امتلك</span>
         <h1 data-office="name">المنصة ريل استيت</h1>
         <p>شقق وفيلات وأراضي للبيع والإيجار، بتفاصيل واضحة ورقم المسؤول عن كل عقار.</p>
         <div class="hero-acts">
           <a class="btn btn-gold" href="listings.html">اتفرج على العقارات</a>
-          <a class="btn btn-line-light" href="offer.html">اعرض عقارك</a>
+          <a class="btn btn-line" href="offer.html">اعرض عقارك</a>
         </div>
       </div>
     </div>
@@ -97,9 +99,9 @@
 
   <section class="sec-tight">
     <div class="wrap">
-      <div class="panel" style="text-align:center;padding:40px 22px;background:var(--ink);color:#fff;border:0">
+      <div class="panel" style="text-align:center;padding:40px 22px;background:var(--stone);border:1px solid var(--line)">
         <h2 style="font-size:clamp(21px,3vw,28px)">عندك عقار للبيع أو للإيجار؟</h2>
-        <p style="color:#B9C4CB;margin:10px auto 20px;max-width:46ch">ابعتلنا تفاصيله وصوره، وفريقنا هيتواصل معاك.</p>
+        <p style="color:var(--muted);margin:10px auto 20px;max-width:46ch">ابعتلنا تفاصيله وصوره، وفريقنا هيتواصل معاك.</p>
         <a class="btn btn-gold" href="offer.html">اعرض عقارك معنا</a>
       </div>
     </div>
@@ -156,7 +158,7 @@
   </div>
 </footer>
 <script type="module">
-import { sb, bootOffice, nav, TYPES, TYPE_ORDER, cardHTML, esc, ICON, typeIcon, reveal } from './assets/core.js?v=5';
+import { sb, bootOffice, nav, TYPES, TYPE_ORDER, cardHTML, esc, ICON, typeIcon, reveal } from './assets/core.js?v=6';
 nav();
 document.getElementById('yr').textContent = new Date().getFullYear();
 const office = await bootOffice();
@@ -165,6 +167,8 @@ if (office.tagline) document.querySelector('.hero-txt p').textContent = office.t
 
 const tSel = document.getElementById('sType');
 TYPE_ORDER.forEach(t => tSel.insertAdjacentHTML('beforeend', `<option value="${t}">${TYPES[t]}</option>`));
+const tWrap = document.getElementById('types');
+if (tWrap) tWrap.innerHTML = TYPE_ORDER.map(t => `<a class="type" href="listings.html?type=${t}">${typeIcon(t)}<span>${TYPES[t]}</span></a>`).join('');
 
 const { data: team } = await sb.from('team_public').select('*').order('sort_order').limit(4);
 if (team && team.length) {

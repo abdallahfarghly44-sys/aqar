@@ -613,11 +613,13 @@ function renderOfficeFull() {
           <div class="field full"><label>اسم الشركة (عربي)</label><input name="name" value="${esc(o.name || '')}" required></div>
           <div class="field"><label>الاسم الإنجليزي (فوق العربي)</label><input name="logo_en" value="${esc(o.logo_en || '')}" placeholder="REAL ESTATE"></div>
           <div class="field"><label>جملة تحت الاسم</label><input name="tagline" value="${esc(o.tagline || '')}"></div>
+          <div class="field"><label>الاسم الإنجليزي في الواجهة</label><input name="hero_name_en" value="${esc(o.hero_name_en || '')}" placeholder="AL MANASSA REAL ESTATE" dir="ltr"></div>
+          <div class="field"><label>الكلمات الصغيرة تحت الاسم</label><input name="hero_words" value="${esc(o.hero_words || '')}" placeholder="ابحث · اعرض · امتلك"></div>
           <div class="field full"><label>نبذة عن الشركة</label><textarea name="about" style="min-height:100px">${esc(o.about || '')}</textarea></div>
           <div class="field full">
             <label>اللوجو (صورة)</label>
             <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-              <div id="logoPrev" style="width:60px;height:60px;border-radius:12px;overflow:hidden;background:var(--ink);display:grid;place-items:center;color:var(--gold);flex:none">
+              <div id="logoPrev" style="width:60px;height:60px;border-radius:12px;overflow:hidden;background:var(--stone);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-deep);flex:none">
                 ${o.logo_url ? `<img src="${esc(o.logo_url)}" style="width:100%;height:100%;object-fit:cover">` : '—'}
               </div>
               <label class="upload" style="padding:11px 15px;flex:1"><input type="file" accept="image/*" id="logoInput"> اختر صورة اللوجو</label>
@@ -636,8 +638,8 @@ function renderOfficeFull() {
 
         <h2 style="font-size:15px;margin-top:22px">الألوان</h2>
         <div class="form-grid">
-          <div class="field"><label>الكحلي</label><input name="color_ink" type="color" value="${esc(o.color_ink || '#263747')}" style="height:42px;padding:4px"></div>
-          <div class="field"><label>الذهبي</label><input name="color_sand" type="color" value="${esc(o.color_sand || '#C3AE8A')}" style="height:42px;padding:4px"></div>
+          <div class="field"><label>لون النص الأساسي</label><input name="color_ink" type="color" value="${esc(o.color_ink || '#14110D')}" style="height:42px;padding:4px"></div>
+          <div class="field"><label>اللمسة الذهبية</label><input name="color_sand" type="color" value="${esc(o.color_sand || '#C6AC83')}" style="height:42px;padding:4px"></div>
           <div class="field"><label>خلفية الصفحات</label><input name="color_paper" type="color" value="${esc(o.color_paper || '#F5F3EE')}" style="height:42px;padding:4px"></div>
         </div>
 
@@ -680,7 +682,7 @@ function renderOfficeFull() {
     e.preventDefault();
     const f = e.target, msg = document.getElementById('officeMsg');
     const payload = { logo_url: logoUrl, hero_url: heroUrl, updated_at: new Date().toISOString() };
-    ['name','logo_en','tagline','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
+    ['name','logo_en','tagline','hero_name_en','hero_words','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
       .forEach(k => { if (f.elements[k]) payload[k] = f.elements[k].value.trim(); });
     const { error } = await sb.from('offices').update(payload).eq('id', 1);
     if (error) { toast(arError(error.message)); return; }
