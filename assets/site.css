@@ -356,12 +356,14 @@ p{margin:0}
   .sec-head{margin-bottom:20px}
 }
 
-/* ---------- hero: faint drawn skyline (line-art buildings) ---------- */
-.hero-sky{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100vw;height:320px;z-index:0;pointer-events:none;
-  background-image:url(skyline-wide.svg);background-repeat:no-repeat;background-position:bottom center;background-size:100% auto;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 25%,rgba(0,0,0,.38) 36%,rgba(0,0,0,.38) 64%,#000 75%,#000 91%,transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 25%,rgba(0,0,0,.38) 36%,rgba(0,0,0,.38) 64%,#000 75%,#000 91%,transparent 100%)}
-@media(max-width:900px){.hero-sky{height:300px;background-image:url(skyline-phone.svg);background-size:100% 100%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 22%,rgba(0,0,0,.26) 34%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.26) 66%,#000 78%,#000 94%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 22%,rgba(0,0,0,.26) 34%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.26) 66%,#000 78%,#000 94%,transparent 100%)}}
+/* ---------- hero: faint drawn skyline (upper half, dissolves before the icons) ---------- */
+.hero-sky{position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:auto;width:100vw;height:560px;z-index:0;pointer-events:none;
+  background-image:url(skyline-wide.svg);background-repeat:no-repeat;background-position:top center;background-size:100% auto;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 30%,rgba(0,0,0,.34) 42%,rgba(0,0,0,.34) 58%,#000 70%,#000 92%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 30%,rgba(0,0,0,.34) 42%,rgba(0,0,0,.34) 58%,#000 70%,#000 92%,transparent 100%)}
+@media(max-width:900px){.hero-sky{height:460px;background-image:url(skyline-phone.svg);background-size:100% auto;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 26%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.3) 62%,#000 74%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 26%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.3) 62%,#000 74%,#000 95%,transparent 100%)}}
 
 /* ---------- phone-only hero layout ---------- */
 .lbl-s{display:none}
