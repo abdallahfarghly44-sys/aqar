@@ -328,7 +328,7 @@ p{margin:0}
   .burger{width:36px;height:36px;border-radius:9px}
   .hero-in{padding-block:36px 26px}
   .hero-en{font-size:9.5px;letter-spacing:.3em}
-  .hero-rule{margin:12px 0 14px;width:44px}
+  .hero-rule{margin:8px auto 10px;width:44px}
   .hero-words{font-size:11px;letter-spacing:.26em;margin-bottom:16px}
   .hero h1{font-size:clamp(34px,10.5vw,44px);line-height:1.16}
   .hero p{margin-top:14px;font-size:13.5px;line-height:1.8}
