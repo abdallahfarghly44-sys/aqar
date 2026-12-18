@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23263747'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%23C3AE8A' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
 <header class="hdr">
   <div class="wrap hdr-in">
@@ -38,30 +38,25 @@
 
   <section class="hero">
     <img class="hero-bg" id="heroBg" src="https://leaxwbpuozdtcxzhuofj.supabase.co/storage/v1/object/public/media/demo/d4.jpg" alt="">
-    <div class="wrap hero-in">
+    <div class="hero-in wrap">
       <div class="hero-txt">
-        <span class="welcome">أهلاً بكم في المنصة</span>
-        <h1>العقار المناسب<br><em>في المكان المناسب</em></h1>
-        <p>شقق وفيلات ومحلات وأراضي للبيع والإيجار، بصور وتفاصيل واضحة، ورقم المسؤول عن كل عقار.</p>
-        <div class="hero-acts">
-          <a class="btn btn-gold" href="listings.html">اتفرج على العقارات</a>
-        </div>
+        <span class="micro">مختارة لمن يعرفون القيمة</span>
+        <h1>العقار المناسب<br>في المكان المناسب</h1>
+        <p>شقق وفيلات ومحلات وأراضي للبيع والإيجار، بتفاصيل واضحة ورقم المسؤول عن كل عقار.</p>
+        <a class="btn btn-gold" href="listings.html">اتفرج على العقارات</a>
       </div>
     </div>
-  </section>
-
-  <div class="wrap search-wrap">
-    <form class="search" id="homeSearch">
-      <div class="search-grid">
-        <div class="field"><label for="sPurpose">الغرض</label>
+    <form class="search-bar" id="homeSearch">
+      <div class="wrap">
+        <div class="sb-field"><label for="sPurpose">الغرض</label>
           <select id="sPurpose"><option value="">الكل</option><option value="sale">بيع</option><option value="rent">إيجار</option></select></div>
-        <div class="field"><label for="sType">نوع العقار</label><select id="sType"><option value="">كل الأنواع</option></select></div>
-        <div class="field"><label for="sArea">المنطقة</label><select id="sArea"><option value="">كل المناطق</option></select></div>
-        <div class="field"><label for="sMax">أقصى سعر</label><input id="sMax" type="number" inputmode="numeric" placeholder="اختياري"></div>
+        <div class="sb-field"><label for="sType">نوع العقار</label><select id="sType"><option value="">كل الأنواع</option></select></div>
+        <div class="sb-field"><label for="sArea">المنطقة</label><select id="sArea"><option value="">كل المناطق</option></select></div>
+        <div class="sb-field"><label for="sMax">أقصى سعر</label><input id="sMax" type="number" inputmode="numeric" placeholder="اختياري"></div>
         <button class="btn btn-gold" type="submit">بحث</button>
       </div>
     </form>
-  </div>
+  </section>
 
   <section class="sec" id="listingsSec" style="padding-top:46px">
     <div class="wrap">
