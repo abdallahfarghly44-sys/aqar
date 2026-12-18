@@ -83,13 +83,14 @@ p{margin:0}
 
 /* ---------- hero: type-led on cream ---------- */
 .hero{position:relative;background:var(--paper);border-bottom:1px solid var(--line);isolation:isolate;overflow:hidden}
+.hero-in{position:relative}
 .hero-bgline{position:absolute;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat;background-position:bottom left;
   background-size:100% auto;background-image:url(hero-line-1.svg);
   -webkit-mask-image:linear-gradient(to right,#000 0%,#000 42%,rgba(0,0,0,.35) 66%,transparent 84%);
   mask-image:linear-gradient(to right,#000 0%,#000 42%,rgba(0,0,0,.35) 66%,transparent 84%)}
-@media(max-width:900px){.hero-bgline{background-size:auto 62%;background-position:bottom left}}
+@media(max-width:900px){.hero-bgline{background-size:auto 54%;background-position:bottom left}}
 .hero-in{position:relative;z-index:2;display:flex;align-items:center;min-height:min(76vh,620px);padding-block:72px 56px}
-.hero-txt{max-width:min(760px,66vw);margin-inline-end:auto;text-align:right}
+.hero-txt{position:relative;z-index:1;max-width:min(760px,66vw);margin-inline-end:auto;text-align:right}
 .hero-en{display:block;font-family:var(--f-head);font-weight:400;font-size:11.5px;letter-spacing:.42em;
   color:var(--gold-deep);text-transform:uppercase}
 .hero-rule{width:56px;height:1px;background:var(--gold-deep);opacity:.55;margin:16px 0 18px}
