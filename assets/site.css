@@ -134,6 +134,17 @@ p{margin:0}
   .hero-acts .btn{flex:1 1 auto;justify-content:center}
 }
 
+/* phone: desktop fan arrangement (pawn, wedges + connectors, five icons in one row) */
+@media(max-width:560px){
+  .fan{margin-top:16px}
+  .fan-pawn{width:74px}
+  .fan-rays{display:block;height:calc((100vw - 44px) * 0.0878);min-height:24px;max-height:44px;margin-top:-2px}
+  .fan-items{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:-2px}
+  .fan-item{flex:none;max-width:none;min-height:44px;padding:2px 0}
+  .fan-item .fi-ico svg{width:clamp(30px,9vw,44px)}
+  .fan-item .fi-lbl{font-size:11px;line-height:1.45;max-width:8.2ch;letter-spacing:0}
+}
+
 /* ---------- search band ---------- */
 .search-bar{position:relative;z-index:3;background:var(--stone);border-top:1px solid var(--line)}
 .search-bar .wrap{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:18px;align-items:end;padding-block:16px}
