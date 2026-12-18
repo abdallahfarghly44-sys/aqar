@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-content-page="team">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>فريق العمل — {office}</title>
-<meta name="description" content="فريق العمل وأرقام التواصل وعدد عقارات كل فرد.">
+<title data-copy-text="team.metadata.title">فريق العمل — المنصة ريل استيت</title>
+<meta name="description" content="فريق العمل وأرقام التواصل وعدد عقارات كل فرد." data-copy-content="team.metadata.description">
 <meta name="theme-color" content="#F5F3EE">
 <meta property="og:type" content="website">
-<meta property="og:title" content="فريق العمل — {office}">
-<meta property="og:description" content="فريق العمل وأرقام التواصل وعدد عقارات كل فرد.">
+<meta property="og:title" content="فريق العمل — المنصة ريل استيت" data-copy-content="team.metadata.og_title">
+<meta property="og:description" content="فريق العمل وأرقام التواصل وعدد عقارات كل فرد." data-copy-content="team.metadata.og_description">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,21 +16,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip" href="#main">تخطى إلى المحتوى</a>
+<a class="skip" href="#main"><!--copy:shared.header.item_01-->تخطى إلى المحتوى</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
-    <a class="logo" href="index.html" aria-label="المنصة ريل استيت">
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav" data-copy-aria-label="shared.header.item_02"><span></span></button>
+    <a class="logo" href="index.html" aria-label="المنصة ريل استيت" data-copy-aria-label="shared.header.item_03">
       <span class="logo-en" data-office="nameEn">REAL ESTATE</span>
       <span class="logo-ar" data-office="name">المنصة ريل استيت</span>
       <span class="logo-addr" data-office="address" data-opt="1" hidden></span>
     </a>
-    <nav class="nav" id="nav" aria-label="أقسام الموقع">
-      <a href="index.html">الرئيسية</a>
-      <a href="listings.html">العقارات</a>
-      <a href="team.html">فريق العمل</a>
-      <a href="about.html">من نحن</a>
-      <a href="contact.html">تواصل معنا</a>
+    <nav class="nav" id="nav" aria-label="أقسام الموقع" data-copy-aria-label="shared.navigation.item_01">
+      <a href="index.html"><!--copy:shared.navigation.item_02-->الرئيسية</a>
+      <a href="listings.html"><!--copy:shared.navigation.item_03-->العقارات</a>
+      <a href="team.html"><!--copy:shared.navigation.item_04-->فريق العمل</a>
+      <a href="about.html"><!--copy:shared.navigation.item_05-->من نحن</a>
+      <a href="contact.html"><!--copy:shared.navigation.item_06-->تواصل معنا</a>
     </nav>
   </div>
 </header>
@@ -38,9 +38,9 @@
 
   <section class="sec-tight" style="padding-top:34px">
     <div class="wrap">
-      <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>فريق العمل</span></div>
-      <div class="sec-head" style="margin-bottom:26px"><span class="kicker">فريق العمل</span><h2>الناس اللي هتتعامل معاهم</h2>
-        <p>كل واحد مسؤول عن عقاراته، ورقمه ظاهر على كل عقار.</p></div>
+      <div class="crumb"><a href="index.html"><!--copy:team.body.item_01-->الرئيسية</a><span>/</span><span><!--copy:team.body.item_02-->فريق العمل</span></div>
+      <div class="sec-head" style="margin-bottom:26px"><span class="kicker"><!--copy:team.body.item_03-->فريق العمل</span><h2><!--copy:team.body.item_04-->الناس اللي هتتعامل معاهم</h2>
+        <p><!--copy:team.body.item_05-->كل واحد مسؤول عن عقاراته، ورقمه ظاهر على كل عقار.</p></div>
       <div class="team-grid" id="team"></div>
       <div id="teamEmpty" hidden></div>
     </div>
@@ -54,37 +54,37 @@
         <span class="logo-en" data-office="nameEn">REAL ESTATE</span>
         <span class="logo-ar" data-office="name">المنصة ريل استيت</span>
       </div>
-      <p class="note" style="color:var(--muted);max-width:34ch">منصة عقارية للبيع والشراء والإيجار، بمتابعة كاملة من المعاينة لحد التعاقد.</p>
+      <p class="note" style="color:var(--muted);max-width:34ch"><!--copy:shared.footer.item_01-->منصة عقارية للبيع والشراء والإيجار، بمتابعة كاملة من المعاينة لحد التعاقد.</p>
       <div class="social">
-        <a data-social="facebook_url" href="#" aria-label="فيسبوك" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
-        <a data-social="instagram_url" href="#" aria-label="انستجرام" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a data-social="tiktok_url" href="#" aria-label="تيك توك" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4h2a4 4 0 0 0 3 3v3a7 7 0 0 1-4-1.3V15a5.5 5.5 0 1 1-5.5-5.5c.4 0 .7 0 1 .1v3a2.5 2.5 0 1 0 1.5 2.3z"/></svg></a>
-        <a data-social="youtube_url" href="#" aria-label="يوتيوب" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C17.3 5.4 12 5.4 12 5.4s-5.3 0-6.8.4A2.6 2.6 0 0 0 3.4 7.6C3 9 3 12 3 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 6.8.4 6.8.4s5.3 0 6.8-.4a2.6 2.6 0 0 0 1.8-1.8C21 15 21 12 21 12zM10 15V9l5 3z"/></svg></a>
+        <a data-social="facebook_url" href="#" aria-label="فيسبوك" hidden data-copy-aria-label="shared.footer.item_02"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+        <a data-social="instagram_url" href="#" aria-label="انستجرام" hidden data-copy-aria-label="shared.footer.item_03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a data-social="tiktok_url" href="#" aria-label="تيك توك" hidden data-copy-aria-label="shared.footer.item_04"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4h2a4 4 0 0 0 3 3v3a7 7 0 0 1-4-1.3V15a5.5 5.5 0 1 1-5.5-5.5c.4 0 .7 0 1 .1v3a2.5 2.5 0 1 0 1.5 2.3z"/></svg></a>
+        <a data-social="youtube_url" href="#" aria-label="يوتيوب" hidden data-copy-aria-label="shared.footer.item_05"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C17.3 5.4 12 5.4 12 5.4s-5.3 0-6.8.4A2.6 2.6 0 0 0 3.4 7.6C3 9 3 12 3 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 6.8.4 6.8.4s5.3 0 6.8-.4a2.6 2.6 0 0 0 1.8-1.8C21 15 21 12 21 12zM10 15V9l5 3z"/></svg></a>
       </div>
     </div>
     <div>
-      <h4>روابط</h4>
+      <h4><!--copy:shared.footer.item_06-->روابط</h4>
       <div class="ftr-list">
-        <a href="listings.html">العقارات</a>
-        <a href="listings.html?purpose=sale">للبيع</a>
-        <a href="listings.html?purpose=rent">للإيجار</a>
-        <a href="team.html">فريق العمل</a>
+        <a href="listings.html"><!--copy:shared.footer.item_07-->العقارات</a>
+        <a href="listings.html?purpose=sale"><!--copy:shared.footer.item_08-->للبيع</a>
+        <a href="listings.html?purpose=rent"><!--copy:shared.footer.item_09-->للإيجار</a>
+        <a href="team.html"><!--copy:shared.footer.item_10-->فريق العمل</a>
       </div>
     </div>
     <div>
-      <h4>المزيد</h4>
+      <h4><!--copy:shared.footer.item_11-->المزيد</h4>
       <div class="ftr-list">
-        <a href="about.html">من نحن</a>
-        <a href="contact.html">تواصل معنا</a>
-        <a href="offer.html">اعرض عقارك</a>
-        <a href="dashboard/" style="color:var(--muted);font-size:12px">دخول لوحة التحكم</a>
+        <a href="about.html"><!--copy:shared.footer.item_12-->من نحن</a>
+        <a href="contact.html"><!--copy:shared.footer.item_13-->تواصل معنا</a>
+        <a href="offer.html"><!--copy:shared.footer.item_14-->اعرض عقارك</a>
+        <a href="dashboard/" style="color:var(--muted);font-size:12px"><!--copy:shared.footer.item_15-->دخول لوحة التحكم</a>
       </div>
     </div>
     <div>
-      <h4>تواصل</h4>
+      <h4><!--copy:shared.footer.item_16-->تواصل</h4>
       <div class="ftr-list">
-        <a data-office="phone" href="tel:">اتصال</a>
-        <a data-office="wa" href="#">واتساب</a>
+        <a data-office="phone" href="tel:"><!--copy:shared.cards.call-->اتصال</a>
+        <a data-office="wa" href="#"><!--copy:shared.cards.whatsapp-->واتساب</a>
         <a data-office="email" href="#">البريد</a>
         <span data-office="address" class="note" style="color:var(--muted)"></span>
         <span data-office="hours" class="note" style="color:var(--muted)"></span>
@@ -92,12 +92,12 @@
     </div>
   </div>
   <div class="wrap ftr-bot">
-    <span>© <span id="yr"></span> <span data-office="name">المنصة ريل استيت</span> — كل الحقوق محفوظة</span>
-    <span>الأسعار بالجنيه المصري</span>
+    <span>© <span id="yr"></span> <span data-office="name">المنصة ريل استيت</span><!--copy:shared.footer.item_17--> — كل الحقوق محفوظة</span>
+    <span><!--copy:shared.footer.item_18-->الأسعار بالجنيه المصري</span>
   </div>
 </footer>
 <script type="module">
-import { sb, bootOffice, nav, esc, ICON } from './assets/core.js?v=12';
+import { copy, htmlCopy, sb, bootOffice, nav, esc, ICON } from './assets/core.js?v=13';
 nav();
 document.getElementById('yr').textContent = new Date().getFullYear();
 await bootOffice();
@@ -109,21 +109,21 @@ const counts = {};
 const el = document.getElementById('team');
 if (!team || !team.length) {
   document.getElementById('teamEmpty').hidden = false;
-  document.getElementById('teamEmpty').innerHTML = '<div class="empty"><b>الفريق هيتضاف قريب</b>لسه مفيش حسابات موظفين مفعّلة.</div>';
+  document.getElementById('teamEmpty').innerHTML = `<div class="empty"><b>${htmlCopy('team.feedback.empty_heading')}</b>${htmlCopy('team.feedback.empty_text')}</div>`;
 } else {
   el.innerHTML = team.map(m => `
     <div class="member">
       <div class="member-photo">${m.avatar_url ? `<img src="${esc(m.avatar_url)}" alt="${esc(m.full_name)}">` : `<span>${esc((m.full_name || '؟').trim().charAt(0))}</span>`}</div>
       <div class="member-body">
         <h3>${esc(m.full_name || '')}</h3>
-        <div class="role">${esc(m.title || 'مستشار عقاري')}</div>
+        <div class="role">${esc(m.title || copy('shared.cards.advisor'))}</div>
         ${m.bio ? `<p class="note" style="margin-top:6px">${esc(m.bio)}</p>` : ''}
-        <div class="note" style="margin-top:8px">${counts[m.id] || 0} عقار متاح</div>
+        <div class="note" style="margin-top:8px">${htmlCopy('team.body.available_count', {count:counts[m.id] || 0})}</div>
         <div class="member-acts">
-          ${m.wa ? `<a href="https://wa.me/${esc(String(m.wa).replace(/\D/g, ''))}" target="_blank" rel="noopener" aria-label="واتساب">${ICON.wa}</a>` : ''}
-          ${m.phone ? `<a href="tel:${esc(m.phone)}" aria-label="اتصال">${ICON.phone}</a>` : ''}
+          ${m.wa ? `<a href="https://wa.me/${esc(String(m.wa).replace(/\D/g, ''))}" target="_blank" rel="noopener" aria-label="${htmlCopy('shared.cards.whatsapp')}">${ICON.wa}</a>` : ''}
+          ${m.phone ? `<a href="tel:${esc(m.phone)}" aria-label="${htmlCopy('shared.cards.call')}">${ICON.phone}</a>` : ''}
         </div>
-        ${counts[m.id] ? `<a class="link-more" href="listings.html" style="display:inline-block;margin-top:10px">عقاراته ←</a>` : ''}
+        ${counts[m.id] ? `<a class="link-more" href="listings.html" style="display:inline-block;margin-top:10px">${htmlCopy('shared.cards.member_link')}</a>` : ''}
       </div>
     </div>`).join('');
 }

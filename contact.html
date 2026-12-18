@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-content-page="contact">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تواصل معنا — {office}</title>
-<meta name="description" content="بيانات التواصل والعنوان وروابط التواصل الاجتماعي.">
+<title data-copy-text="contact.metadata.title">تواصل معنا — المنصة ريل استيت</title>
+<meta name="description" content="بيانات التواصل والعنوان وروابط التواصل الاجتماعي." data-copy-content="contact.metadata.description">
 <meta name="theme-color" content="#F5F3EE">
 <meta property="og:type" content="website">
-<meta property="og:title" content="تواصل معنا — {office}">
-<meta property="og:description" content="بيانات التواصل والعنوان وروابط التواصل الاجتماعي.">
+<meta property="og:title" content="تواصل معنا — المنصة ريل استيت" data-copy-content="contact.metadata.og_title">
+<meta property="og:description" content="بيانات التواصل والعنوان وروابط التواصل الاجتماعي." data-copy-content="contact.metadata.og_description">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,21 +16,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip" href="#main">تخطى إلى المحتوى</a>
+<a class="skip" href="#main"><!--copy:shared.header.item_01-->تخطى إلى المحتوى</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
-    <a class="logo" href="index.html" aria-label="المنصة ريل استيت">
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav" data-copy-aria-label="shared.header.item_02"><span></span></button>
+    <a class="logo" href="index.html" aria-label="المنصة ريل استيت" data-copy-aria-label="shared.header.item_03">
       <span class="logo-en" data-office="nameEn">REAL ESTATE</span>
       <span class="logo-ar" data-office="name">المنصة ريل استيت</span>
       <span class="logo-addr" data-office="address" data-opt="1" hidden></span>
     </a>
-    <nav class="nav" id="nav" aria-label="أقسام الموقع">
-      <a href="index.html">الرئيسية</a>
-      <a href="listings.html">العقارات</a>
-      <a href="team.html">فريق العمل</a>
-      <a href="about.html">من نحن</a>
-      <a href="contact.html">تواصل معنا</a>
+    <nav class="nav" id="nav" aria-label="أقسام الموقع" data-copy-aria-label="shared.navigation.item_01">
+      <a href="index.html"><!--copy:shared.navigation.item_02-->الرئيسية</a>
+      <a href="listings.html"><!--copy:shared.navigation.item_03-->العقارات</a>
+      <a href="team.html"><!--copy:shared.navigation.item_04-->فريق العمل</a>
+      <a href="about.html"><!--copy:shared.navigation.item_05-->من نحن</a>
+      <a href="contact.html"><!--copy:shared.navigation.item_06-->تواصل معنا</a>
     </nav>
   </div>
 </header>
@@ -38,36 +38,36 @@
 
   <section class="sec-tight" style="padding-top:34px">
     <div class="wrap">
-      <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>تواصل معنا</span></div>
+      <div class="crumb"><a href="index.html"><!--copy:contact.body.item_01-->الرئيسية</a><span>/</span><span><!--copy:contact.body.item_02-->تواصل معنا</span></div>
       <div class="detail-grid">
         <div class="panel">
-          <h1 style="font-size:clamp(22px,3vw,28px);margin-bottom:6px">تواصل معنا</h1>
-          <p class="note" style="margin-bottom:18px">فريقنا جاهز يرد على استفساراتك.</p>
+          <h1 style="font-size:clamp(22px,3vw,28px);margin-bottom:6px"><!--copy:contact.body.item_03-->تواصل معنا</h1>
+          <p class="note" style="margin-bottom:18px"><!--copy:contact.body.item_04-->فريقنا جاهز يرد على استفساراتك.</p>
           <form id="contactForm" style="display:grid;gap:12px">
             <div class="two">
-              <div class="field"><label for="cname">الاسم</label><input id="cname" required autocomplete="name"></div>
-              <div class="field"><label for="cphone">الموبايل</label><input id="cphone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+              <div class="field"><label for="cname"><!--copy:contact.form.item_01-->الاسم</label><input id="cname" required autocomplete="name"></div>
+              <div class="field"><label for="cphone"><!--copy:contact.form.item_02-->الموبايل</label><input id="cphone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" data-copy-placeholder="contact.form.item_03"></div>
             </div>
-            <div class="field"><label for="cmsg">رسالتك</label><textarea id="cmsg" style="min-height:130px" placeholder="اكتب استفسارك"></textarea></div>
-            <button class="btn btn-gold" type="submit">ابعت</button>
+            <div class="field"><label for="cmsg"><!--copy:contact.form.item_04-->رسالتك</label><textarea id="cmsg" style="min-height:130px" placeholder="اكتب استفسارك" data-copy-placeholder="contact.form.item_05"></textarea></div>
+            <button class="btn btn-gold" type="submit"><!--copy:contact.form.item_06-->ابعت</button>
             <div id="cmsgBox"></div>
           </form>
         </div>
         <div>
           <div class="panel">
-            <h3 style="font-size:16px;margin-bottom:12px">بيانات التواصل</h3>
+            <h3 style="font-size:16px;margin-bottom:12px"><!--copy:contact.body.item_05-->بيانات التواصل</h3>
             <div class="specs" style="grid-template-columns:1fr;margin:0">
-              <div class="spec"><span>الموبايل</span><b><a data-office="phone" href="tel:">—</a></b></div>
-              <div class="spec"><span>واتساب</span><b><a data-office="wa" href="#">—</a></b></div>
-              <div class="spec"><span>البريد</span><b><a data-office="email" href="#">—</a></b></div>
-              <div class="spec"><span>العنوان</span><b data-office="address" style="font-weight:500">—</b></div>
-              <div class="spec"><span>مواعيد العمل</span><b data-office="hours" style="font-weight:500">—</b></div>
+              <div class="spec"><span><!--copy:contact.body.item_06-->الموبايل</span><b><a data-office="phone" href="tel:">—</a></b></div>
+              <div class="spec"><span><!--copy:contact.body.item_07-->واتساب</span><b><a data-office="wa" href="#">—</a></b></div>
+              <div class="spec"><span><!--copy:contact.body.item_08-->البريد</span><b><a data-office="email" href="#">—</a></b></div>
+              <div class="spec"><span><!--copy:contact.body.item_09-->العنوان</span><b data-office="address" style="font-weight:500">—</b></div>
+              <div class="spec"><span><!--copy:contact.body.item_10-->مواعيد العمل</span><b data-office="hours" style="font-weight:500">—</b></div>
             </div>
-            <a class="btn btn-line btn-block" data-office="map" target="_blank" rel="noopener" href="#" style="margin-top:14px">افتح على الخريطة</a>
+            <a class="btn btn-line btn-block" data-office="map" target="_blank" rel="noopener" href="#" style="margin-top:14px"><!--copy:contact.body.map_button-->افتح على الخريطة</a>
           </div>
           <div class="panel" style="text-align:center">
-            <p class="note" style="margin-bottom:10px">عندك عقار للبيع أو للإيجار؟</p>
-            <a class="btn btn-ink btn-block" href="offer.html">اعرض عقارك معنا</a>
+            <p class="note" style="margin-bottom:10px"><!--copy:contact.body.item_11-->عندك عقار للبيع أو للإيجار؟</p>
+            <a class="btn btn-ink btn-block" href="offer.html"><!--copy:contact.body.item_12-->اعرض عقارك معنا</a>
           </div>
         </div>
       </div>
@@ -82,37 +82,37 @@
         <span class="logo-en" data-office="nameEn">REAL ESTATE</span>
         <span class="logo-ar" data-office="name">المنصة ريل استيت</span>
       </div>
-      <p class="note" style="color:var(--muted);max-width:34ch">منصة عقارية للبيع والشراء والإيجار، بمتابعة كاملة من المعاينة لحد التعاقد.</p>
+      <p class="note" style="color:var(--muted);max-width:34ch"><!--copy:shared.footer.item_01-->منصة عقارية للبيع والشراء والإيجار، بمتابعة كاملة من المعاينة لحد التعاقد.</p>
       <div class="social">
-        <a data-social="facebook_url" href="#" aria-label="فيسبوك" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
-        <a data-social="instagram_url" href="#" aria-label="انستجرام" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a data-social="tiktok_url" href="#" aria-label="تيك توك" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4h2a4 4 0 0 0 3 3v3a7 7 0 0 1-4-1.3V15a5.5 5.5 0 1 1-5.5-5.5c.4 0 .7 0 1 .1v3a2.5 2.5 0 1 0 1.5 2.3z"/></svg></a>
-        <a data-social="youtube_url" href="#" aria-label="يوتيوب" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C17.3 5.4 12 5.4 12 5.4s-5.3 0-6.8.4A2.6 2.6 0 0 0 3.4 7.6C3 9 3 12 3 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 6.8.4 6.8.4s5.3 0 6.8-.4a2.6 2.6 0 0 0 1.8-1.8C21 15 21 12 21 12zM10 15V9l5 3z"/></svg></a>
+        <a data-social="facebook_url" href="#" aria-label="فيسبوك" hidden data-copy-aria-label="shared.footer.item_02"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+        <a data-social="instagram_url" href="#" aria-label="انستجرام" hidden data-copy-aria-label="shared.footer.item_03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a data-social="tiktok_url" href="#" aria-label="تيك توك" hidden data-copy-aria-label="shared.footer.item_04"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4h2a4 4 0 0 0 3 3v3a7 7 0 0 1-4-1.3V15a5.5 5.5 0 1 1-5.5-5.5c.4 0 .7 0 1 .1v3a2.5 2.5 0 1 0 1.5 2.3z"/></svg></a>
+        <a data-social="youtube_url" href="#" aria-label="يوتيوب" hidden data-copy-aria-label="shared.footer.item_05"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C17.3 5.4 12 5.4 12 5.4s-5.3 0-6.8.4A2.6 2.6 0 0 0 3.4 7.6C3 9 3 12 3 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 6.8.4 6.8.4s5.3 0 6.8-.4a2.6 2.6 0 0 0 1.8-1.8C21 15 21 12 21 12zM10 15V9l5 3z"/></svg></a>
       </div>
     </div>
     <div>
-      <h4>روابط</h4>
+      <h4><!--copy:shared.footer.item_06-->روابط</h4>
       <div class="ftr-list">
-        <a href="listings.html">العقارات</a>
-        <a href="listings.html?purpose=sale">للبيع</a>
-        <a href="listings.html?purpose=rent">للإيجار</a>
-        <a href="team.html">فريق العمل</a>
+        <a href="listings.html"><!--copy:shared.footer.item_07-->العقارات</a>
+        <a href="listings.html?purpose=sale"><!--copy:shared.footer.item_08-->للبيع</a>
+        <a href="listings.html?purpose=rent"><!--copy:shared.footer.item_09-->للإيجار</a>
+        <a href="team.html"><!--copy:shared.footer.item_10-->فريق العمل</a>
       </div>
     </div>
     <div>
-      <h4>المزيد</h4>
+      <h4><!--copy:shared.footer.item_11-->المزيد</h4>
       <div class="ftr-list">
-        <a href="about.html">من نحن</a>
-        <a href="contact.html">تواصل معنا</a>
-        <a href="offer.html">اعرض عقارك</a>
-        <a href="dashboard/" style="color:var(--muted);font-size:12px">دخول لوحة التحكم</a>
+        <a href="about.html"><!--copy:shared.footer.item_12-->من نحن</a>
+        <a href="contact.html"><!--copy:shared.footer.item_13-->تواصل معنا</a>
+        <a href="offer.html"><!--copy:shared.footer.item_14-->اعرض عقارك</a>
+        <a href="dashboard/" style="color:var(--muted);font-size:12px"><!--copy:shared.footer.item_15-->دخول لوحة التحكم</a>
       </div>
     </div>
     <div>
-      <h4>تواصل</h4>
+      <h4><!--copy:shared.footer.item_16-->تواصل</h4>
       <div class="ftr-list">
-        <a data-office="phone" href="tel:">اتصال</a>
-        <a data-office="wa" href="#">واتساب</a>
+        <a data-office="phone" href="tel:"><!--copy:shared.cards.call-->اتصال</a>
+        <a data-office="wa" href="#"><!--copy:shared.cards.whatsapp-->واتساب</a>
         <a data-office="email" href="#">البريد</a>
         <span data-office="address" class="note" style="color:var(--muted)"></span>
         <span data-office="hours" class="note" style="color:var(--muted)"></span>
@@ -120,12 +120,12 @@
     </div>
   </div>
   <div class="wrap ftr-bot">
-    <span>© <span id="yr"></span> <span data-office="name">المنصة ريل استيت</span> — كل الحقوق محفوظة</span>
-    <span>الأسعار بالجنيه المصري</span>
+    <span>© <span id="yr"></span> <span data-office="name">المنصة ريل استيت</span><!--copy:shared.footer.item_17--> — كل الحقوق محفوظة</span>
+    <span><!--copy:shared.footer.item_18-->الأسعار بالجنيه المصري</span>
   </div>
 </footer>
 <script type="module">
-import { sb, bootOffice, nav } from './assets/core.js?v=12';
+import { copy, htmlCopy, sb, bootOffice, nav } from './assets/core.js?v=13';
 nav(); document.getElementById('yr').textContent = new Date().getFullYear();
 await bootOffice();
 document.getElementById('contactForm').addEventListener('submit', async e => {
@@ -137,9 +137,9 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
     phone: document.getElementById('cphone').value.trim(), message: document.getElementById('cmsg').value.trim()
   });
   btn.disabled = false;
-  if (error) { box.innerHTML = `<div class="alert alert-err">مش عارفين نبعت دلوقتي. جرّب تاني أو اتصل بينا.</div>`; return; }
+  if (error) { box.innerHTML = `<div class="alert alert-err">${htmlCopy('contact.feedback.error')}</div>`; return; }
   e.target.reset();
-  box.innerHTML = `<div class="alert alert-ok">وصلتنا رسالتك، هنرد عليك قريب.</div>`;
+  box.innerHTML = `<div class="alert alert-ok">${htmlCopy('contact.feedback.success')}</div>`;
 });
 </script>
 </body>

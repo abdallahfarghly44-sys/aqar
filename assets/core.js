@@ -1,5 +1,9 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CFG } from './config.js?v=4';
+import { copy, loadContent, applyCopy, applyImages } from './content.js?v=1';
+export { copy };
+export { CFG };
+export const htmlCopy = (key, tokens) => esc(copy(key, tokens));
 
 export const sb = createClient(CFG.url, CFG.key, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -17,12 +21,12 @@ export const STATUS = {
 export const TYPE_ORDER = ['apartment', 'villa', 'shop', 'land', 'commercial', 'office'];
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const money = (n) => new Intl.NumberFormat('en-US').format(Number(n || 0)) + ' ج.م';
+export const money = (n) => new Intl.NumberFormat('en-US').format(Number(n || 0)) + ' ' + copy('shared.cards.currency');
 
 export function priceLabel(l) {
   const base = money(l.price);
-  if (l.purpose === 'rent') return base + (l.rent_period === 'year' ? ' <small>/ سنة</small>' : ' <small>/ شهر</small>');
-  return base;
+  if (l.purpose === 'rent') return esc(base) + ' <small>' + htmlCopy(l.rent_period === 'year' ? 'shared.cards.year' : 'shared.cards.month') + '</small>';
+  return esc(base);
 }
 
 export function phoneDigits(p) {
@@ -67,22 +71,22 @@ export function cardHTML(l) {
   const img = (l.images && l.images[0]) ? `<img src="${esc(l.images[0])}" alt="${esc(l.title)}" loading="lazy">` : phBlock(l);
   const sold = ['sold', 'rented', 'unavailable'].includes(l.status);
   const tag = sold
-    ? `<span class="tag tag-sold">${STATUS[l.status]}</span>`
-    : `<span class="tag ${l.purpose === 'rent' ? 'tag-rent' : ''}">${l.purpose === 'rent' ? 'للإيجار' : 'للبيع'}</span>`;
+    ? `<span class="tag tag-sold">${htmlCopy(`shared.taxonomy.${l.status}`)}</span>`
+    : `<span class="tag ${l.purpose === 'rent' ? 'tag-rent' : ''}">${htmlCopy(l.purpose === 'rent' ? 'shared.taxonomy.rent_badge' : 'shared.taxonomy.sale_badge')}</span>`;
   return `<a class="card" href="property.html?id=${esc(l.id)}">
     <div class="card-media">${img}${tag}${l.is_demo ? '<span class="tag" style="inset-inline-start:auto;inset-inline-end:12px;background:rgba(195,174,138,.95);color:#22201A">Demo</span>' : ''}</div>
     <div class="card-body">
-      <span class="card-type">${TYPES[l.property_type] || ''}</span>
+      <span class="card-type">${htmlCopy(`shared.taxonomy.${l.property_type}`)}</span>
       <h3>${esc(l.title)}</h3>
       <div class="card-specs">
         ${l.area ? `<span>${I.pin}${esc(l.area)}</span>` : ''}
-        ${l.size_m2 ? `<span>${I.area}${Number(l.size_m2)} م²</span>` : ''}
+        ${l.size_m2 ? `<span>${I.area}${Number(l.size_m2)} ${htmlCopy('shared.cards.size_unit')}</span>` : ''}
         ${l.bedrooms ? `<span>${I.bed}${l.bedrooms} غرف</span>` : ''}
         ${l.bathrooms ? `<span>${I.bath}${l.bathrooms} حمام</span>` : ''}
       </div>
       <div class="card-foot">
         <span class="price">${priceLabel(l)}</span>
-        <span class="card-link">التفاصيل</span>
+        <span class="card-link">${htmlCopy('shared.cards.details')}</span>
       </div>
     </div>
   </a>`;
@@ -97,26 +101,26 @@ export async function getOffice(force = false) {
 }
 
 export function applyOffice(o) {
-  document.querySelectorAll('[data-office="name"]').forEach(el => { el.textContent = o.name || ''; });
-  document.querySelectorAll('[data-office="nameEn"]').forEach(el => { el.textContent = o.logo_en || 'REAL ESTATE'; });
-  document.querySelectorAll('[data-office="heroWords"]').forEach(el => { el.textContent = o.hero_words || ''; });
-  document.querySelectorAll('[data-office="heroL1"]').forEach(el => { el.textContent = o.hero_l1 || ''; });
-  document.querySelectorAll('[data-office="heroL2"]').forEach(el => { el.textContent = o.hero_l2 || ''; });
+  document.querySelectorAll('[data-office="name"]').forEach(el => { el.textContent = o.name?.trim() ? o.name : el.textContent; });
+  document.querySelectorAll('[data-office="nameEn"]').forEach(el => { el.textContent = o.logo_en?.trim() ? o.logo_en : el.textContent; });
+  document.querySelectorAll('[data-office="heroWords"]').forEach(el => { el.textContent = o.hero_words?.trim() ? o.hero_words : el.textContent; });
+  document.querySelectorAll('[data-office="heroL1"]').forEach(el => { el.textContent = o.hero_l1?.trim() ? o.hero_l1 : el.textContent; });
+  document.querySelectorAll('[data-office="heroL2"]').forEach(el => { el.textContent = o.hero_l2?.trim() ? o.hero_l2 : el.textContent; });
   document.title = document.title.replace('{office}', o.name || '');
   document.querySelectorAll('[data-office="logo"]').forEach(el => {
     if (o.logo_url) el.innerHTML = `<img src="${esc(o.logo_url)}" alt="${esc(o.name || '')}">`;
   });
   document.querySelectorAll('[data-office="phone"]').forEach(el => {
-    if (o.phone) { el.href = telHref(o.phone); el.hidden = false; } else el.hidden = true;
+    if (o.phone) { el.href = telHref(o.phone); if (!el.textContent.trim() || el.textContent.trim() === '—') el.textContent = o.phone; el.hidden = false; } else el.hidden = true;
   });
   document.querySelectorAll('[data-office="wa"]').forEach(el => {
-    if (o.whatsapp || o.phone) { el.href = waHref(o.whatsapp || o.phone, 'السلام عليكم، عايز أستفسر عن عقار'); el.hidden = false; } else el.hidden = true;
+    if (o.whatsapp || o.phone) { el.href = waHref(o.whatsapp || o.phone, copy('shared.cards.whatsapp_text')); if (!el.querySelector('svg') && (!el.textContent.trim() || el.textContent.trim() === '—')) el.textContent = o.whatsapp || o.phone; el.hidden = false; } else el.hidden = true;
   });
   document.querySelectorAll('[data-office="address"]').forEach(el => {
     el.textContent = o.address || '';
     if (el.hasAttribute('data-opt')) el.hidden = !o.address;
   });
-  document.querySelectorAll('[data-office="about"]').forEach(el => { el.textContent = o.about || ''; });
+  document.querySelectorAll('[data-office="about"]').forEach(el => { el.textContent = o.about?.trim() ? o.about : el.textContent; });
   document.querySelectorAll('[data-office="hours"]').forEach(el => { el.textContent = o.hours || ''; });
   document.querySelectorAll('[data-office="email"]').forEach(el => {
     if (o.email) { el.href = 'mailto:' + o.email; el.textContent = o.email; el.hidden = false; } else el.hidden = true;
@@ -141,8 +145,10 @@ export function applyOffice(o) {
 }
 
 export async function bootOffice() {
-  const o = await getOffice();
+  const [o] = await Promise.all([getOffice(), loadContent(sb)]);
+  applyCopy(o);
   applyOffice(o);
+  applyImages(CFG.url);
   return o;
 }
 

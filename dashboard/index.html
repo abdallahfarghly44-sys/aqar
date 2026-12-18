@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=27">
-<link rel="stylesheet" href="dash.css?v=3">
+<link rel="stylesheet" href="dash.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F5F3EE'/%3E%3Cpath d='M5 12.2 12 6l7 6.2M7.4 11.2V19h9.2v-7.8' fill='none' stroke='%238A6A3B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body class="dash">
@@ -110,6 +110,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/><circle cx="12" cy="7" r="3.2"/></svg> المستخدمون</button>
       <button class="nav-i" role="tab" data-tab="office" aria-selected="false" id="tabOfficeBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L6 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1z"/></svg> إعدادات الموقع</button>
+      <button class="nav-i" role="tab" data-tab="content" aria-selected="false" id="tabContentBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5h14v14H5zM8 9h8m-8 3h8m-8 3h5"/></svg> محتوى الموقع</button>
       <button class="nav-i" role="tab" data-tab="account" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.3 3-5.4 7-5.4s7 2.1 7 5.4"/></svg> حسابي</button>
       <div class="side-foot">
@@ -128,11 +129,12 @@
       <section id="tab-activity" role="tabpanel" hidden></section>
       <section id="tab-users" role="tabpanel" hidden></section>
       <section id="tab-office" role="tabpanel" hidden></section>
+      <section id="tab-content" role="tabpanel" hidden></section>
       <section id="tab-account" role="tabpanel" hidden></section>
     </div>
   </div>
 </div>
 
-<script type="module" src="dash.js?v=5"></script>
+<script type="module" src="dash.js?v=6"></script>
 </body>
 </html>
