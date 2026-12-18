@@ -611,9 +611,8 @@ function renderOfficeFull() {
         <h2 style="font-size:15px">الهوية</h2>
         <div class="form-grid">
           <div class="field full"><label>اسم الشركة (عربي)</label><input name="name" value="${esc(o.name || '')}" required></div>
-          <div class="field"><label>الاسم الإنجليزي (فوق العربي)</label><input name="logo_en" value="${esc(o.logo_en || '')}" placeholder="REAL ESTATE"></div>
+          <div class="field"><label>الاسم الإنجليزي (فوق العربي وفي الواجهة)</label><input name="logo_en" value="${esc(o.logo_en || '')}" placeholder="REAL ESTATE"></div>
           <div class="field"><label>جملة تحت الاسم</label><input name="tagline" value="${esc(o.tagline || '')}"></div>
-          <div class="field"><label>الاسم الإنجليزي في الواجهة</label><input name="hero_name_en" value="${esc(o.hero_name_en || '')}" placeholder="AL MANASSA REAL ESTATE" dir="ltr"></div>
           <div class="field"><label>الكلمات الصغيرة تحت الاسم</label><input name="hero_words" value="${esc(o.hero_words || '')}" placeholder="ابحث · اعرض · امتلك"></div>
           <div class="field full"><label>نبذة عن الشركة</label><textarea name="about" style="min-height:100px">${esc(o.about || '')}</textarea></div>
           <div class="field full">
@@ -682,7 +681,7 @@ function renderOfficeFull() {
     e.preventDefault();
     const f = e.target, msg = document.getElementById('officeMsg');
     const payload = { logo_url: logoUrl, hero_url: heroUrl, updated_at: new Date().toISOString() };
-    ['name','logo_en','tagline','hero_name_en','hero_words','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
+    ['name','logo_en','tagline','hero_words','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
       .forEach(k => { if (f.elements[k]) payload[k] = f.elements[k].value.trim(); });
     const { error } = await sb.from('offices').update(payload).eq('id', 1);
     if (error) { toast(arError(error.message)); return; }

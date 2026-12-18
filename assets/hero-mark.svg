@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" fill="none"
+  stroke="#7E6034" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92">
+  <path d="M8 236H228"/>
+  <path d="M22 236V178H78V236"/>
+  <path d="M22 198H78"/>
+  <path d="M22 218H78"/>
+  <path d="M40 178V236"/>
+  <path d="M60 178V236"/>
+  <path d="M78 236V122H136V236"/>
+  <path d="M78 148H136"/>
+  <path d="M78 174H136"/>
+  <path d="M78 200H136"/>
+  <path d="M78 226H136"/>
+  <path d="M98 122V236"/>
+  <path d="M118 122V236"/>
+  <path d="M136 236V66H200V236"/>
+  <path d="M136 94H200"/>
+  <path d="M136 122H200"/>
+  <path d="M136 150H200"/>
+  <path d="M136 178H200"/>
+  <path d="M136 206H200"/>
+  <path d="M152 66V236"/>
+  <path d="M170 66V236"/>
+  <path d="M186 66V236"/>
+  <path d="M150 66V44H186V66"/>
+  <path d="M158 52H178"/>
+  <path d="M168 44V30"/>
+  <path d="M92 236V222H122V236"/>
+  <path d="M86 222H128"/>
+  <path d="M22 178H44V166H78"/>
+</svg>
