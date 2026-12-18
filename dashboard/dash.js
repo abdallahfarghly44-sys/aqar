@@ -59,12 +59,15 @@ async function loadMe() {
   $('#whoName').textContent = profile.full_name || me.email;
   $('#whoRole').textContent = ROLE_LABEL[profile.role] || profile.role;
   $('#tabOfficeBtn').hidden = !can('manageOffice');
+  $('#tabActivityBtn').hidden = false;
   $('#tabUsersBtn').hidden = !can('users');
   $('#nEnq').hidden = !can('enquiries');
   $('#tabEnqBtn').hidden = !can('enquiries');
   await loadListings();
   if (can('enquiries')) loadEnquiries();
   if (can('users')) loadPeople();
+  const av = document.getElementById('whoAv');
+  if (av) av.textContent = (profile.full_name || me.email || '?').trim().charAt(0);
   go(tab);
 }
 
@@ -121,18 +124,22 @@ $('#logout').addEventListener('click', async () => { await sb.auth.signOut(); lo
 
 function go(name) {
   tab = name;
-  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
-  ['listings', 'enquiries', 'office', 'users', 'account'].forEach(t => {
+  $$('.nav-i[data-tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
+  document.getElementById('side')?.classList.remove('open');
+  ['listings', 'enquiries', 'activity', 'office', 'users', 'account'].forEach(t => {
     const el = document.getElementById('tab-' + t);
     if (el) el.hidden = t !== name;
   });
-  if (name === 'office') renderOffice();
+  if (name === 'office') renderOfficeFull();
   if (name === 'users') renderPeople();
   if (name === 'enquiries') renderEnquiries();
   if (name === 'account') renderAccount();
+  if (name === 'activity') renderActivity();
   if (name === 'listings') renderListings();
 }
-$$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+$$('.nav-i[data-tab]').forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+document.getElementById('menuBtn')?.addEventListener('click', () => document.getElementById('side').classList.toggle('open'));
+if (profile && profile.full_name) { const av = document.getElementById('whoAv'); if (av) av.textContent = profile.full_name.trim().charAt(0); }
 
 
 /* ---------------- listings ---------------- */
@@ -556,3 +563,128 @@ function toastOk(msg) {
 }
 
 boot();
+
+/* ---------------- activity ---------------- */
+const ACTION_LABEL = {
+  create: 'أضاف عقار جديد', status: 'غيّر حالة عقار', price: 'عدّل سعر عقار',
+  images: 'أضاف صور لعقار', edit: 'عدّل بيانات عقار', delete: 'حذف عقار'
+};
+const ST_LABEL = { draft: 'مسودة', available: 'متاح', sold: 'تم البيع', rented: 'تم التأجير', unavailable: 'غير متاح' };
+
+async function loadActivity() {
+  const { data, error } = await sb.from('activity_log').select('*').order('at', { ascending: false }).limit(120);
+  if (error) { toast(arError(error.message)); return []; }
+  return data || [];
+}
+
+async function renderActivity() {
+  const el = document.getElementById('tab-activity');
+  el.innerHTML = `<div class="view-hd"><div><h1>سجل النشاطات</h1><p>كل حركة على العقارات، مين عملها وامتى</p></div>
+    <button class="btn btn-line btn-sm" id="refreshAct">تحديث</button></div>
+    <div class="card-box" id="actList"><p class="note">بيحمّل…</p></div>`;
+  const rows = await loadActivity();
+  const box = document.getElementById('actList');
+  if (!rows.length) { box.innerHTML = `<div class="empty"><b>مفيش نشاط لسه</b>أول ما حد يضيف أو يعدّل عقار هيتسجل هنا.</div>`; }
+  else box.innerHTML = rows.map(r => {
+    const d = r.details || {};
+    let extra = '';
+    if (r.action === 'status') extra = ` من «${ST_LABEL[d.from] || d.from || '—'}» إلى «${ST_LABEL[d.to] || d.to || '—'}»`;
+    if (r.action === 'price') extra = ` من ${money(d.from)} إلى ${money(d.to)}`;
+    if (r.action === 'images') extra = ` (${d.count || 0} صور)`;
+    return `<div class="log-item"><span class="log-dot"></span><div>
+      <div><b>${esc(r.actor_name || 'مستخدم')}</b> ${ACTION_LABEL[r.action] || r.action}${r.entity_label ? ` — ${esc(r.entity_label)}` : ''}${extra}</div>
+      <div class="t">${new Date(r.at).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${r.actor_role ? ' · ' + (ROLE_LABEL[r.actor_role] || r.actor_role) : ''}</div>
+    </div></div>`;
+  }).join('');
+  document.getElementById('refreshAct')?.addEventListener('click', renderActivity);
+}
+
+/* ---------------- site settings (full) ---------------- */
+function renderOfficeFull() {
+  const el = document.getElementById('tab-office');
+  if (!can('manageOffice')) { el.innerHTML = `<div class="empty"><b>مش متاح</b>الصفحة دي للإدارة بس.</div>`; return; }
+  const o = office;
+  el.innerHTML = `
+    <div class="view-hd"><div><h1>إعدادات الموقع</h1><p>الاسم واللوجو والألوان وبيانات التواصل — كلها من هنا</p></div></div>
+    <div class="editor">
+      <form id="officeForm">
+        <h2 style="font-size:15px">الهوية</h2>
+        <div class="form-grid">
+          <div class="field full"><label>اسم الشركة (عربي)</label><input name="name" value="${esc(o.name || '')}" required></div>
+          <div class="field"><label>الاسم الإنجليزي (فوق العربي)</label><input name="logo_en" value="${esc(o.logo_en || '')}" placeholder="REAL ESTATE"></div>
+          <div class="field"><label>جملة تحت الاسم</label><input name="tagline" value="${esc(o.tagline || '')}"></div>
+          <div class="field full"><label>نبذة عن الشركة</label><textarea name="about" style="min-height:100px">${esc(o.about || '')}</textarea></div>
+          <div class="field full">
+            <label>اللوجو (صورة)</label>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <div id="logoPrev" style="width:60px;height:60px;border-radius:12px;overflow:hidden;background:var(--ink);display:grid;place-items:center;color:var(--gold);flex:none">
+                ${o.logo_url ? `<img src="${esc(o.logo_url)}" style="width:100%;height:100%;object-fit:cover">` : '—'}
+              </div>
+              <label class="upload" style="padding:11px 15px;flex:1"><input type="file" accept="image/*" id="logoInput"> اختر صورة اللوجو</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label>صورة الواجهة (الهيرو)</label>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <div id="heroPrev" style="width:96px;height:60px;border-radius:10px;overflow:hidden;background:var(--warm);flex:none">
+                ${o.hero_url ? `<img src="${esc(o.hero_url)}" style="width:100%;height:100%;object-fit:cover">` : ''}
+              </div>
+              <label class="upload" style="padding:11px 15px;flex:1"><input type="file" accept="image/*" id="heroInput"> اختر صورة الواجهة</label>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="font-size:15px;margin-top:22px">الألوان</h2>
+        <div class="form-grid">
+          <div class="field"><label>الكحلي</label><input name="color_ink" type="color" value="${esc(o.color_ink || '#263747')}" style="height:42px;padding:4px"></div>
+          <div class="field"><label>الذهبي</label><input name="color_sand" type="color" value="${esc(o.color_sand || '#C3AE8A')}" style="height:42px;padding:4px"></div>
+          <div class="field"><label>خلفية الصفحات</label><input name="color_paper" type="color" value="${esc(o.color_paper || '#F5F3EE')}" style="height:42px;padding:4px"></div>
+        </div>
+
+        <h2 style="font-size:15px;margin-top:22px">التواصل</h2>
+        <div class="form-grid">
+          <div class="field"><label>الموبايل</label><input name="phone" value="${esc(o.phone || '')}" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label>واتساب</label><input name="whatsapp" value="${esc(o.whatsapp || '')}" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+          <div class="field full"><label>العنوان</label><input name="address" value="${esc(o.address || '')}"></div>
+          <div class="field"><label>البريد</label><input name="email" type="email" value="${esc(o.email || '')}"></div>
+          <div class="field"><label>مواعيد العمل</label><input name="hours" value="${esc(o.hours || '')}" placeholder="السبت - الخميس، 10ص - 6م"></div>
+          <div class="field full"><label>رابط الخريطة</label><input name="map_url" value="${esc(o.map_url || '')}" dir="ltr" placeholder="https://maps.google.com/..."></div>
+        </div>
+
+        <h2 style="font-size:15px;margin-top:22px">السوشيال ميديا</h2>
+        <div class="form-grid">
+          <div class="field"><label>فيسبوك</label><input name="facebook_url" value="${esc(o.facebook_url || '')}" dir="ltr"></div>
+          <div class="field"><label>انستجرام</label><input name="instagram_url" value="${esc(o.instagram_url || '')}" dir="ltr"></div>
+          <div class="field"><label>تيك توك</label><input name="tiktok_url" value="${esc(o.tiktok_url || '')}" dir="ltr"></div>
+          <div class="field"><label>يوتيوب</label><input name="youtube_url" value="${esc(o.youtube_url || '')}" dir="ltr"></div>
+        </div>
+        <div class="save-bar"><button class="btn btn-gold" type="submit">حفظ الإعدادات</button><span class="saving" id="officeMsg"></span></div>
+      </form>
+    </div>`;
+
+  let logoUrl = o.logo_url || '', heroUrl = o.hero_url || '';
+  document.getElementById('logoInput').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    document.getElementById('officeMsg').textContent = 'بيرفع اللوجو…';
+    try { logoUrl = await uploadImage(f); document.getElementById('logoPrev').innerHTML = `<img src="${esc(logoUrl)}" style="width:100%;height:100%;object-fit:cover">`; document.getElementById('officeMsg').textContent = 'اضغط حفظ'; }
+    catch { toast('فشل رفع اللوجو'); }
+  });
+  document.getElementById('heroInput').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    document.getElementById('officeMsg').textContent = 'بيرفع صورة الواجهة…';
+    try { heroUrl = await uploadImage(f); document.getElementById('heroPrev').innerHTML = `<img src="${esc(heroUrl)}" style="width:100%;height:100%;object-fit:cover">`; document.getElementById('officeMsg').textContent = 'اضغط حفظ'; }
+    catch { toast('فشل رفع الصورة'); }
+  });
+
+  document.getElementById('officeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById('officeMsg');
+    const payload = { logo_url: logoUrl, hero_url: heroUrl, updated_at: new Date().toISOString() };
+    ['name','logo_en','tagline','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
+      .forEach(k => { if (f.elements[k]) payload[k] = f.elements[k].value.trim(); });
+    const { error } = await sb.from('offices').update(payload).eq('id', 1);
+    if (error) { toast(arError(error.message)); return; }
+    office = await getOffice(true); applyOffice(office);
+    msg.textContent = 'تم الحفظ ✓';
+  });
+}
