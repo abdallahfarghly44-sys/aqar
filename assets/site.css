@@ -68,9 +68,9 @@ p{margin:0}
   .hdr-in{height:66px;gap:12px}
   .nav{inset-block-start:66px}
   .logo{order:1;margin:0}
-  .hdr-cta{order:2;margin-inline-start:auto}
+  .hdr-cta{order:2;margin:0}
   .hdr-cta .btn-line{display:none}
-  .burger{order:3;margin:0}
+  .burger{order:3;margin-inline-start:auto}
 }
 
 /* ---------- hero ---------- */
@@ -287,8 +287,8 @@ body.home .hdr .burger span,body.home .hdr .burger span::before,body.home .hdr .
 .sb-field input:focus,.sb-field select:focus{outline:none;border-bottom-color:var(--gold)}
 .search-bar .btn{padding:12px 30px}
 @media(max-width:900px){
-  .hero{min-height:82vh}
-  .hero-in{min-height:82vh;padding-block:96px 250px;align-items:flex-end}
+  .hero{min-height:88vh}
+  .hero-in{min-height:88vh;padding-block:92px 262px;align-items:flex-end}
   .hero-txt{max-width:100%;margin:0}
   .hero h1{font-size:clamp(40px,11vw,56px)}
   .hero p{max-width:30ch;font-size:13.5px}
