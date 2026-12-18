@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=33">
+<link rel="stylesheet" href="assets/site.css?v=34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body class="home">
@@ -74,6 +74,7 @@
             <polygon points="492,0 508,0 946,100 854,100"/>
           </g>
         </svg>
+        <svg class="fan-links" aria-hidden="true"></svg>
         <div class="fan-items" id="fanItems"></div>
       </div>
 
@@ -205,6 +206,26 @@ if (office.tagline) document.querySelector('.hero-sub').textContent = office.tag
 const FAN = [['apartment','شقة'],['villa','فيلا'],['shop','محل تجاري'],['land','أرض'],['commercial,office','عقار تجاري أو إداري']];
 const fanWrap = document.getElementById('fanItems');
 if (fanWrap) fanWrap.innerHTML = FAN.map(([t, l]) => `<a class="fan-item" href="listings.html?type=${t}"><span class="fi-ico">${typeIcon(t.split(',')[0])}</span><span class="fi-lbl">${l}</span></a>`).join('');
+/* hairline connectors: pawn base -> top centre of each icon */
+const fanSvg = document.querySelector('.fan-links'), fanPawn = document.querySelector('.fan-pawn');
+function drawFanLinks(){
+  if (!fanSvg || !fanPawn) return;
+  const fan = fanSvg.parentElement;
+  const fr = fan.getBoundingClientRect(), pr = fanPawn.getBoundingClientRect();
+  if (!fr.width) return;
+  fanSvg.setAttribute('width', Math.round(fr.width));
+  fanSvg.setAttribute('height', Math.round(fr.height));
+  fanSvg.setAttribute('viewBox', `0 0 ${Math.round(fr.width)} ${Math.round(fr.height)}`);
+  const ox = pr.left - fr.left + pr.width / 2, oy = pr.bottom - fr.top - 4;
+  const icos = [...fan.querySelectorAll('.fi-ico')].map(e => e.getBoundingClientRect());
+  if (!icos.length) return;
+  const minTop = Math.min(...icos.map(r => r.top));
+  fanSvg.innerHTML = icos.filter(r => r.top - minTop < 12).map(r =>
+    `<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${(r.left - fr.left + r.width / 2).toFixed(1)}" y2="${(r.top - fr.top - 9).toFixed(1)}"/>`).join('');
+}
+drawFanLinks();
+addEventListener('resize', () => { clearTimeout(window.__flT); window.__flT = setTimeout(drawFanLinks, 140); });
+setTimeout(drawFanLinks, 900);
 document.querySelectorAll('#heroFoot [data-office="address"]').forEach(el => { if (!el.textContent.trim()) el.hidden = true; });
 const heroFoot = document.getElementById('heroFoot');
 if (heroFoot && !heroFoot.querySelector('.fc:not([hidden]), [data-office="phone"]:not([hidden]), [data-office="address"]:not([hidden])')) heroFoot.hidden = true;

@@ -99,6 +99,8 @@ p{margin:0}
 .fan{position:relative;max-width:820px;margin:clamp(8px,.8vw,10px) auto 0;text-align:center}
 .fan-pawn{display:block;width:clamp(112px,11.1vw,160px);height:auto;margin:0 auto;position:relative;z-index:2}
 .fan-rays{display:block;width:100%;height:clamp(52px,5vw,72px);margin-top:-4px;position:relative;z-index:1;pointer-events:none}
+.fan-links{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.fan-links line{stroke:#7E6034;stroke-opacity:.55;stroke-width:1.2;stroke-linecap:round}
 .fan-items{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,1vw,16px);align-items:start;margin-top:-2px}
 .fan-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--gold-deep);text-decoration:none;transition:opacity .18s ease}
 .fan-item:hover{opacity:.72}
