@@ -231,7 +231,7 @@ p{margin:0}
 .ftr h4{color:#fff;font-size:14px;margin-bottom:12px;font-weight:600;font-family:var(--f-head)}
 .ftr a:hover{color:var(--gold)}
 .ftr .logo-ar{color:#fff;font-size:24px}
-.ftr .logo-en{font-size:12px;letter-spacing:.42em;margin-bottom:6px}
+.ftr .logo-en{font-size:15px;letter-spacing:.5em;margin-top:8px;color:var(--gold)}
 .ftr-list{display:flex;flex-direction:column;gap:9px;font-size:13.5px}
 .ftr-bot{border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:16px;font-size:12px;
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8FA0AA}
