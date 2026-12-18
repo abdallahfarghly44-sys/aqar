@@ -167,6 +167,11 @@ export function reveal() {
   const io = new IntersectionObserver((entries) => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-  els.forEach((e, i) => { e.classList.add('reveal'); e.style.transitionDelay = (Math.min(i, 6) * 40) + 'ms'; io.observe(e); });
+  els.forEach((e, i) => {
+    if (e.getBoundingClientRect().top < window.innerHeight * 0.98) { e.classList.add('in'); return; }
+    e.classList.add('reveal');
+    e.style.transitionDelay = (Math.min(i, 6) * 40) + 'ms';
+    io.observe(e);
+  });
 }
 const revealObserver = true;
