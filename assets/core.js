@@ -112,7 +112,10 @@ export function applyOffice(o) {
   document.querySelectorAll('[data-office="wa"]').forEach(el => {
     if (o.whatsapp || o.phone) { el.href = waHref(o.whatsapp || o.phone, 'السلام عليكم، عايز أستفسر عن عقار'); el.hidden = false; } else el.hidden = true;
   });
-  document.querySelectorAll('[data-office="address"]').forEach(el => { el.textContent = o.address || ''; });
+  document.querySelectorAll('[data-office="address"]').forEach(el => {
+    el.textContent = o.address || '';
+    if (el.hasAttribute('data-opt')) el.hidden = !o.address;
+  });
   document.querySelectorAll('[data-office="about"]').forEach(el => { el.textContent = o.about || ''; });
   document.querySelectorAll('[data-office="hours"]').forEach(el => { el.textContent = o.hours || ''; });
   document.querySelectorAll('[data-office="email"]').forEach(el => {
