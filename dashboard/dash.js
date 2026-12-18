@@ -614,6 +614,8 @@ function renderOfficeFull() {
           <div class="field"><label>الاسم الإنجليزي (فوق العربي وفي الواجهة)</label><input name="logo_en" value="${esc(o.logo_en || '')}" placeholder="REAL ESTATE"></div>
           <div class="field"><label>جملة تحت الاسم</label><input name="tagline" value="${esc(o.tagline || '')}"></div>
           <div class="field"><label>الكلمات الصغيرة تحت الاسم</label><input name="hero_words" value="${esc(o.hero_words || '')}" placeholder="ابحث · اعرض · امتلك"></div>
+          <div class="field"><label>سطر العنوان الأول (خفيف)</label><input name="hero_l1" value="${esc(o.hero_l1 || '')}" placeholder="العقار الصح"></div>
+          <div class="field"><label>سطر العنوان الثاني (ثقيل)</label><input name="hero_l2" value="${esc(o.hero_l2 || '')}" placeholder="يبدأ من التفاصيل."></div>
           <div class="field full"><label>نبذة عن الشركة</label><textarea name="about" style="min-height:100px">${esc(o.about || '')}</textarea></div>
           <div class="field full">
             <label>اللوجو (صورة)</label>
@@ -681,7 +683,7 @@ function renderOfficeFull() {
     e.preventDefault();
     const f = e.target, msg = document.getElementById('officeMsg');
     const payload = { logo_url: logoUrl, hero_url: heroUrl, updated_at: new Date().toISOString() };
-    ['name','logo_en','tagline','hero_words','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
+    ['name','logo_en','tagline','hero_words','hero_l1','hero_l2','about','color_ink','color_sand','color_paper','phone','whatsapp','address','email','hours','map_url','facebook_url','instagram_url','tiktok_url','youtube_url']
       .forEach(k => { if (f.elements[k]) payload[k] = f.elements[k].value.trim(); });
     const { error } = await sb.from('offices').update(payload).eq('id', 1);
     if (error) { toast(arError(error.message)); return; }

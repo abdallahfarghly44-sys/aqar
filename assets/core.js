@@ -40,15 +40,15 @@ export const waHref = (p, text) => {
 };
 
 const ICONS = {
-  apartment: '<path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9 20v-6h6v6"/>',
-  villa: '<path d="M3 20V11l9-6 9 6v9"/><path d="M7 20v-5h4v5M15 20v-5h2v5"/><path d="M2 20h20"/>',
-  shop: '<path d="M4 9h16v11H4z"/><path d="M3 9l2-4h14l2 4"/><path d="M9 20v-6h6v6"/>',
-  land: '<path d="M3 19h18"/><path d="M6 19V9l6-4 6 4v10"/><path d="M9 19v-5h6v5"/>',
-  commercial: '<path d="M4 20V6h9v14"/><path d="M13 20V11h7v9"/><path d="M7 9h3M7 12h3M7 15h3"/>',
-  office: '<path d="M5 20V4h10v16"/><path d="M15 20V9h4v11"/><path d="M8 8h2M8 11h2M8 14h2"/>'
+  apartment: '<path d="M2.5 20h19"/><path d="M5 20V5h14v15"/><path d="M5 11.2h14"/><path d="M9.2 20v-4.6h5.6V20"/><path d="M7.4 7.6h2.2M14.4 7.6h2.2"/><path d="M7.4 13.8h2.2M14.4 13.8h2.2"/>',
+  villa: '<path d="M2.5 20h19"/><path d="M3.2 20v-6.4l6.6-4.9 6.6 4.9V20"/><path d="M8.2 20v-4h3.2V20"/><path d="M5.8 12.4h1.6M13 12.4h1.6"/><path d="M19.4 19.8v-2.4"/><path d="M19.4 8.2c1.5 2.7 2.3 5 2.3 6.6 0 1.7-1 2.8-2.3 2.8s-2.3-1.1-2.3-2.8c0-1.6.8-3.9 2.3-6.6z"/><path d="M19.4 11.4c-.9.5-1.4 1.2-1.6 2M19.4 11.4c.9.5 1.4 1.2 1.6 2"/>',
+  shop: '<path d="M2.5 20h19"/><path d="M4.2 20V10.2h15.6V20"/><path d="M3 10.2 4.6 5.6h14.8l1.6 4.6z"/><path d="M6.6 12.6h4.8v4.2H6.6z"/><path d="M14.6 20v-5.6h3.4V20"/>',
+  land: '<path d="M2.5 20h19"/><path d="M3.8 18.6 7.4 9.2h9.2l3.6 9.4z"/><path d="M12 9.8a2.1 2.1 0 0 1 2.1 2.1c0 1.6-2.1 3.5-2.1 3.5s-2.1-1.9-2.1-3.5A2.1 2.1 0 0 1 12 9.8z"/>',
+  commercial: '<path d="M2.5 20h19"/><path d="M3.8 20v-3.4h16.4V20"/><path d="M7 16.6V6.4h10v10.2"/><path d="M9.6 6.4V3.2h4.8v3.2"/><path d="M9.8 9.4h1.8M12.4 9.4h1.8M9.8 12.2h1.8M12.4 12.2h1.8"/><path d="M10.6 16.6v-2.4h2.8v2.4"/>',
+  office: '<path d="M2.5 20h19"/><path d="M5 20V4h10v16"/><path d="M15 20V9h4v11"/><path d="M8 8h2M8 11h2M8 14h2"/>'
 };
 export function typeIcon(t) {
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[t] || ICONS.apartment}</svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[t] || ICONS.apartment}</svg>`;
 }
 export const phBlock = (l) => `<div class="ph">${typeIcon(l.property_type)}</div>`;
 
@@ -100,6 +100,8 @@ export function applyOffice(o) {
   document.querySelectorAll('[data-office="name"]').forEach(el => { el.textContent = o.name || ''; });
   document.querySelectorAll('[data-office="nameEn"]').forEach(el => { el.textContent = o.logo_en || 'REAL ESTATE'; });
   document.querySelectorAll('[data-office="heroWords"]').forEach(el => { el.textContent = o.hero_words || ''; });
+  document.querySelectorAll('[data-office="heroL1"]').forEach(el => { el.textContent = o.hero_l1 || ''; });
+  document.querySelectorAll('[data-office="heroL2"]').forEach(el => { el.textContent = o.hero_l2 || ''; });
   document.title = document.title.replace('{office}', o.name || '');
   document.querySelectorAll('[data-office="logo"]').forEach(el => {
     if (o.logo_url) el.innerHTML = `<img src="${esc(o.logo_url)}" alt="${esc(o.name || '')}">`;

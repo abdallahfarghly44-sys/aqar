@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=25">
+<link rel="stylesheet" href="assets/site.css?v=26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23F5F3EE'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%238A6A3B' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body class="home">
@@ -43,17 +43,51 @@
 
   <section class="hero">
     <div class="hero-in wrap">
-      <div class="hero-bgline" id="heroLine"></div>
-      <div class="hero-mark" aria-hidden="true"><img src="assets/hero-mark.svg?v=2" alt=""></div>
-      <div class="hero-txt">
+      <div class="hero-top">
+        <img class="hero-mark" src="assets/hero-mark-sm.svg?v=1" alt="">
         <span class="hero-en" data-office="nameEn">AL MANASSA REAL ESTATE</span>
-        <div class="hero-rule"></div>
+        <span class="hero-name" data-office="name">المنصة ريل استيت</span>
         <span class="hero-words" data-office="heroWords">ابحث · اعرض · امتلك</span>
-        <h1 data-office="name">المنصة ريل استيت</h1>
-        <p>شقق وفيلات وأراضي للبيع والإيجار، بتفاصيل واضحة ورقم المسؤول عن كل عقار.</p>
-        <div class="hero-acts">
-          <a class="btn btn-gold" href="listings.html">اتفرج على العقارات</a>
-          <a class="btn btn-line" href="offer.html">اعرض عقارك</a>
+      </div>
+      <h1 class="hero-h1">
+        <span class="h1-a" data-office="heroL1">العقار الصح</span>
+        <span class="h1-b" data-office="heroL2">يبدأ من التفاصيل.</span>
+      </h1>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p class="hero-sub">شقق وفيلات وأراضي للبيع والإيجار، بتفاصيل واضحة ورقم المسؤول عن كل عقار.</p>
+
+      <div class="fan">
+        <svg class="fan-rays" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rayFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7E6034" stop-opacity=".26"/>
+              <stop offset=".55" stop-color="#7E6034" stop-opacity=".13"/>
+              <stop offset="1" stop-color="#7E6034" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#rayFade)" stroke-width="1">
+            <path d="M500 0 L100 200"/><path d="M500 0 L300 200"/><path d="M500 0 L500 200"/>
+            <path d="M500 0 L700 200"/><path d="M500 0 L900 200"/>
+          </g>
+        </svg>
+        <img class="fan-pawn" src="assets/hero-pawn.svg?v=3" alt="">
+        <div class="fan-items" id="fanItems"></div>
+      </div>
+
+      <div class="hero-acts">
+        <a class="btn btn-gold" href="listings.html">اتفرج على العقارات</a>
+        <a class="btn btn-line" href="offer.html">اعرض عقارك</a>
+      </div>
+
+      <div class="hero-foot" id="heroFoot">
+        <div class="foot-cols">
+          <a class="fc" data-social="facebook_url" href="#" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg><span>فيسبوك</span></a>
+          <a class="fc" data-office="wa" href="#" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.2.2-.4s0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 7.5 9a4.9 4.9 0 0 0 1 2.6 11 11 0 0 0 4.2 3.7c.6.2 1 .4 1.4.5a3.4 3.4 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.2 2 2 0 0 0 .1-1.2z"/></svg><span>واتساب</span></a>
+          <a class="fc" data-social="instagram_url" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg><span>انستجرام</span></a>
+        </div>
+        <div class="foot-line">
+          <a data-office="phone" href="#" hidden></a>
+          <span data-office="address" hidden></span>
         </div>
       </div>
     </div>
@@ -159,12 +193,18 @@
   </div>
 </footer>
 <script type="module">
-import { sb, bootOffice, nav, TYPES, TYPE_ORDER, cardHTML, esc, ICON, typeIcon, reveal } from './assets/core.js?v=10';
+import { sb, bootOffice, nav, TYPES, TYPE_ORDER, cardHTML, esc, ICON, typeIcon, reveal } from './assets/core.js?v=11';
 nav();
 document.getElementById('yr').textContent = new Date().getFullYear();
 const office = await bootOffice();
 reveal();
-if (office.tagline) document.querySelector('.hero-txt p').textContent = office.tagline;
+if (office.tagline) document.querySelector('.hero-sub').textContent = office.tagline;
+const FAN = [['apartment','شقة'],['villa','فيلا'],['shop','محل تجاري'],['land','أرض'],['commercial,office','عقار تجاري أو إداري']];
+const fanWrap = document.getElementById('fanItems');
+if (fanWrap) fanWrap.innerHTML = FAN.map(([t, l]) => `<a class="fan-item" href="listings.html?type=${t}"><span class="fi-ico">${typeIcon(t.split(',')[0])}</span><span class="fi-lbl">${l}</span></a>`).join('');
+document.querySelectorAll('#heroFoot [data-office="address"]').forEach(el => { if (!el.textContent.trim()) el.hidden = true; });
+const heroFoot = document.getElementById('heroFoot');
+if (heroFoot && !heroFoot.querySelector('.fc:not([hidden]), [data-office="phone"]:not([hidden]), [data-office="address"]:not([hidden])')) heroFoot.hidden = true;
 
 const tSel = document.getElementById('sType');
 TYPE_ORDER.forEach(t => tSel.insertAdjacentHTML('beforeend', `<option value="${t}">${TYPES[t]}</option>`));
