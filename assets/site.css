@@ -307,3 +307,25 @@ body.home .hdr .burger span,body.home .hdr .burger span::before,body.home .hdr .
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ============ mobile refinement (hero + search + fold) ============ */
+@media(max-width:640px){
+  .hdr-in{height:76px;padding-inline:18px;gap:10px}
+  .logo-ar{font-size:18px}
+  .logo-en{font-size:8.5px;letter-spacing:.28em}
+  .burger{width:36px;height:36px;border-radius:9px}
+  .hero{min-height:76vh}
+  .hero-in{min-height:76vh;padding-block:92px 232px;align-items:flex-end}
+  .hero-bg{object-position:44% 56%}
+  .hero h1{font-size:clamp(34px,9.6vw,42px);line-height:1.18}
+  .micro{font-size:10px;letter-spacing:.3em;margin-bottom:14px}
+  .hero p{margin-top:12px;font-size:13px;line-height:1.75}
+  .hero .btn{margin-top:18px;padding:12px 22px}
+  .search-bar .wrap{grid-template-columns:1fr;gap:0;padding-block:6px 12px}
+  .sb-field{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.13);gap:1px}
+  .sb-field label{font-size:10.5px;letter-spacing:.1em;color:#93A6B3}
+  .sb-field input,.sb-field select{border-bottom:0;padding:3px 0;font-size:15px}
+  .search-bar .btn{width:100%;height:46px;margin-top:12px;grid-column:auto}
+  #listingsSec{padding-top:26px}
+  .sec-head{margin-bottom:20px}
+}
