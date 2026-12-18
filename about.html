@@ -3,84 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>عن المكتب — {office}</title>
-<meta name="theme-color" content="#0E1A22">
+<title>من نحن — {office}</title>
+<meta name="description" content="تعريف بالشركة وخدماتها وطريقة العمل.">
+<meta name="theme-color" content="#263747">
+<meta property="og:type" content="website">
+<meta property="og:title" content="من نحن — {office}">
+<meta property="og:description" content="تعريف بالشركة وخدماتها وطريقة العمل.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E1A22'/%3E%3Cpath d='M5 12.2 12 6l7 6.2M7.4 11.2V19h9.2v-7.8' fill='none' stroke='%23BE9750' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23263747'/%3E%3Cpath d='M6 18V9l6-4 6 4v9' fill='none' stroke='%23C3AE8A' stroke-width='1.4'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">تخطى إلى المحتوى</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="index.html" aria-label="الرئيسية">
-      <span class="brand-mark" data-office="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 11.4 12 4.2l8.5 7.2"/><path d="M5.8 10.4V19.8h12.4v-9.4"/><path d="M10 19.8v-5.2h4v5.2"/></svg></span>
-      <span class="brand-txt"><strong data-office="name">اسم المكتب</strong><small>عقارات</small></span>
-    </a>
     <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <a class="logo" href="index.html" aria-label="المنصة ريل استيت">
+      <span class="logo-en" data-office="nameEn">REAL ESTATE</span>
+      <span class="logo-ar" data-office="name">المنصة ريل استيت</span>
+    </a>
     <nav class="nav" id="nav" aria-label="أقسام الموقع">
       <a href="index.html">الرئيسية</a>
       <a href="listings.html">العقارات</a>
-      <a href="about.html">عن المكتب</a>
-      <a href="offer.html">عرض عقارك</a>
+      <a href="team.html">فريق العمل</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">تواصل معنا</a>
     </nav>
-    <a class="btn btn-sand btn-sm hdr-cta" data-office="phone" href="tel:">اتصل بينا</a>
+    <div class="hdr-cta">
+      <a class="btn btn-line btn-sm" href="offer.html">اعرض عقارك</a>
+      <a class="btn btn-ink btn-sm" href="dashboard/">دخول لوحة التحكم</a>
+    </div>
   </div>
 </header>
-
 <main id="main">
+
   <section class="sec-tight" style="padding-top:34px">
     <div class="wrap">
-      <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>عن المكتب</span></div>
+      <div class="crumb"><a href="index.html">الرئيسية</a><span>/</span><span>من نحن</span></div>
       <div class="detail-grid">
         <div class="panel">
-          <span class="kicker">عن المكتب</span>
-          <h1 style="font-size:clamp(24px,3.6vw,32px);margin:10px 0 12px" data-office="name">اسم المكتب</h1>
-          <p style="color:var(--ink-3);white-space:pre-line" data-office="about">مكتب عقاري متخصص في بيع وإيجار الشقق والفيلات والمحلات والأراضي.</p>
+          <span class="kicker" style="font-family:var(--f-head);font-size:11.5px;letter-spacing:.3em;color:var(--gold-deep)">ABOUT US</span>
+          <h1 style="font-size:clamp(23px,3.4vw,30px);margin:10px 0 14px" data-office="name">المنصة ريل استيت</h1>
+          <p style="color:var(--ink-3);white-space:pre-line;font-size:15px" data-office="about">منصة عقارية متخصصة في بيع وإيجار الشقق والفيلات والمحلات والأراضي، بمتابعة كاملة من المعاينة لحد التعاقد.</p>
           <div class="specs" style="margin-top:22px">
-            <div class="spec"><span>العنوان</span><b data-office="address" style="font-weight:600">—</b></div>
+            <div class="spec"><span>العنوان</span><b data-office="address" style="font-weight:500">—</b></div>
             <div class="spec"><span>الموبايل</span><b><a data-office="phone" href="tel:">—</a></b></div>
             <div class="spec"><span>واتساب</span><b><a data-office="wa" href="#">—</a></b></div>
             <div class="spec"><span>البريد</span><b><a data-office="email" href="#">—</a></b></div>
+            <div class="spec"><span>مواعيد العمل</span><b data-office="hours" style="font-weight:500">—</b></div>
           </div>
           <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
-            <a class="btn btn-sand" data-office="wa" href="#">كلّمنا على واتساب</a>
-            <a class="btn btn-ghost" data-office="map" target="_blank" rel="noopener" href="#">الموقع على الخريطة</a>
+            <a class="btn btn-gold" data-office="wa" href="#">كلّمنا على واتساب</a>
+            <a class="btn btn-line" data-office="map" target="_blank" rel="noopener" href="#">الموقع على الخريطة</a>
           </div>
         </div>
         <div>
           <div class="panel" style="background:var(--ink);color:#fff;border:0">
-            <h3 style="font-size:18px;color:#fff">بنشتغل إزاي</h3>
-            <div style="display:grid;gap:14px;margin-top:14px">
-              <div><b style="color:var(--sand)">1.</b> بنسمع منك عايز إيه بالظبط.</div>
-              <div><b style="color:var(--sand)">2.</b> بنرشحلك عقارات مطابقة، مفيش لف ودوران.</div>
-              <div><b style="color:var(--sand)">3.</b> معاينة في الموقع، وبعدها تفاوض.</div>
-              <div><b style="color:var(--sand)">4.</b> ورق وعقد وتسليم — بمتابعة كاملة.</div>
+            <h3 style="font-size:17px;color:#fff;margin-bottom:12px">إزاي بنشتغل</h3>
+            <div style="display:grid;gap:12px;font-size:14px;color:#C6D0D7">
+              <div><b style="color:var(--gold)">1.</b> بنفهم انت عايز إيه بالظبط.</div>
+              <div><b style="color:var(--gold)">2.</b> بنرشحلك عقارات مطابقة بصور وتفاصيل حقيقية.</div>
+              <div><b style="color:var(--gold)">3.</b> معاينة في الموقع، وبعدها تفاوض.</div>
+              <div><b style="color:var(--gold)">4.</b> ورق وتعاقد وتسليم بمتابعة كاملة.</div>
             </div>
           </div>
           <div class="panel">
-            <h3 style="font-size:17px;margin-bottom:8px">عندك عقار؟</h3>
-            <p class="note" style="margin-bottom:12px">اعرضه علينا وفريق البيع هيتواصل معاك.</p>
-            <a class="btn btn-dark btn-block" href="offer.html">عرض عقارك</a>
+            <h3 style="font-size:16px;margin-bottom:8px">خدماتنا</h3>
+            <div class="chips" style="flex-wrap:wrap;overflow:visible">
+              <span class="chip" style="cursor:default">بيع وشراء</span>
+              <span class="chip" style="cursor:default">إيجار</span>
+              <span class="chip" style="cursor:default">تسويق عقارات</span>
+              <span class="chip" style="cursor:default">استشارات</span>
+              <span class="chip" style="cursor:default">متابعة التعاقد</span>
+            </div>
+            <a class="btn btn-line btn-block" href="team.html" style="margin-top:14px">تعرّف على الفريق</a>
           </div>
         </div>
       </div>
     </div>
   </section>
-</main>
 
+</main>
 <footer class="ftr">
-  <div class="wrap ftr-bot" style="border:0;margin:0;padding:0">
-    <span>© <span id="yr"></span> <span data-office="name">اسم المكتب</span></span>
-    <a href="dashboard/" style="color:#8FA0AA">دخول الموظفين</a>
+  <div class="wrap ftr-in">
+    <div>
+      <div class="logo" style="align-items:flex-start;margin-bottom:12px">
+        <span class="logo-en" data-office="nameEn">REAL ESTATE</span>
+        <span class="logo-ar" data-office="name">المنصة ريل استيت</span>
+      </div>
+      <p class="note" style="color:#8FA0AA;max-width:34ch" data-office="about">منصة عقارية للبيع والإيجار، بمتابعة كاملة من المعاينة لحد التعاقد.</p>
+      <div class="social">
+        <a data-social="facebook_url" href="#" aria-label="فيسبوك" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+        <a data-social="instagram_url" href="#" aria-label="انستجرام" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a data-social="tiktok_url" href="#" aria-label="تيك توك" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 4h2a4 4 0 0 0 3 3v3a7 7 0 0 1-4-1.3V15a5.5 5.5 0 1 1-5.5-5.5c.4 0 .7 0 1 .1v3a2.5 2.5 0 1 0 1.5 2.3z"/></svg></a>
+        <a data-social="youtube_url" href="#" aria-label="يوتيوب" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C17.3 5.4 12 5.4 12 5.4s-5.3 0-6.8.4A2.6 2.6 0 0 0 3.4 7.6C3 9 3 12 3 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 6.8.4 6.8.4s5.3 0 6.8-.4a2.6 2.6 0 0 0 1.8-1.8C21 15 21 12 21 12zM10 15V9l5 3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>روابط</h4>
+      <div class="ftr-list">
+        <a href="listings.html">العقارات</a>
+        <a href="listings.html?purpose=sale">للبيع</a>
+        <a href="listings.html?purpose=rent">للإيجار</a>
+        <a href="team.html">فريق العمل</a>
+      </div>
+    </div>
+    <div>
+      <h4>المزيد</h4>
+      <div class="ftr-list">
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">تواصل معنا</a>
+        <a href="offer.html">اعرض عقارك</a>
+        <a href="dashboard/">دخول لوحة التحكم</a>
+      </div>
+    </div>
+    <div>
+      <h4>تواصل</h4>
+      <div class="ftr-list">
+        <a data-office="phone" href="tel:">اتصال</a>
+        <a data-office="wa" href="#">واتساب</a>
+        <a data-office="email" href="#">البريد</a>
+        <span data-office="address" class="note" style="color:#8FA0AA"></span>
+        <span data-office="hours" class="note" style="color:#8FA0AA"></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap ftr-bot">
+    <span>© <span id="yr"></span> <span data-office="name">المنصة ريل استيت</span> — كل الحقوق محفوظة</span>
+    <span>الأسعار بالجنيه المصري</span>
   </div>
 </footer>
 <script type="module">
-import { bootOffice, nav } from './assets/core.js?v=2';
-nav();
-document.getElementById('yr').textContent = new Date().getFullYear();
+import { bootOffice, nav } from './assets/core.js?v=3';
+nav(); document.getElementById('yr').textContent = new Date().getFullYear();
 await bootOffice();
 </script>
 </body>

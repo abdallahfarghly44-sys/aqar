@@ -1,4 +1,4 @@
-import { sb, TYPES, TYPE_ORDER, PURPOSES, STATUS, esc, money, applyOffice, getOffice } from '../assets/core.js?v=2';
+import { sb, TYPES, TYPE_ORDER, PURPOSES, STATUS, esc, money, applyOffice, getOffice } from '../assets/core.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -147,7 +147,7 @@ async function loadListings() {
 function renderListings() {
   const el = document.getElementById('tab-listings');
   const mine = !can('allListings');
-  const pub = listings.filter(l => l.status === 'published').length;
+  const pub = listings.filter(l => l.status === 'available').length;
   const sold = listings.filter(l => l.status === 'sold').length;
   const draft = listings.filter(l => l.status === 'draft').length;
   const demo = listings.filter(l => l.is_demo).length;
@@ -194,8 +194,9 @@ function renderListings() {
       <span class="pill pill-${l.status}">${STATUS[l.status]}</span>
       <div class="row-acts">
         <button class="mini" data-act="edit">تعديل</button>
-        ${l.status === 'published' ? `<button class="mini" data-act="sold">تم البيع</button><button class="mini" data-act="draft">إخفاء</button>` : ''}
-        ${l.status === 'sold' ? `<button class="mini" data-act="publish">إرجاع للبيع</button>` : ''}
+        ${l.status === 'available' ? `<button class="mini" data-act="sold">تم البيع</button><button class="mini" data-act="draft">إخفاء</button>` : ''}
+        ${l.status === 'sold' ? `<button class="mini" data-act="publish">إرجاع للإتاحة</button>` : ''}
+        ${l.status === 'unavailable' ? `<button class="mini" data-act="publish">إتاحة</button>` : ''}
         ${l.status === 'draft' ? `<button class="mini" data-act="publish">نشر</button>` : ''}
         <button class="mini mini-del" data-act="del">حذف</button>
       </div>
@@ -212,7 +213,7 @@ function renderListings() {
       if (error) return toast(arError(error.message));
       await loadListings(); renderListings(); return;
     }
-    const status = act === 'sold' ? 'sold' : act === 'draft' ? 'draft' : 'published';
+    const status = act === 'sold' ? 'sold' : act === 'draft' ? 'draft' : 'available';
     const { error } = await sb.from('listings').update({ status }).eq('id', id);
     if (error) return toast(arError(error.message));
     await loadListings(); renderListings();
@@ -250,7 +251,9 @@ function openEditor(l) {
         ${can('assignAgent') ? `<div class="field"><label>المسؤول عن العقار</label><select name="agent_id" id="agentSel"><option value="">— بدون —</option></select></div>` : ''}
         <div class="field"><label>الحالة</label><select name="status">
           <option value="draft" ${editing.status === 'draft' ? 'selected' : ''}>مسودة (مش ظاهر)</option>
-          <option value="published" ${editing.status === 'published' ? 'selected' : ''}>منشور</option>
+          <option value="available" ${editing.status === 'available' ? 'selected' : ''}>متاح</option>
+          <option value="rented" ${editing.status === 'rented' ? 'selected' : ''}>تم التأجير</option>
+          <option value="unavailable" ${editing.status === 'unavailable' ? 'selected' : ''}>غير متاح مؤقتًا</option>
           <option value="sold" ${editing.status === 'sold' ? 'selected' : ''}>تم البيع</option>
         </select></div>
         <div class="field full"><label class="switch"><input type="checkbox" name="featured" ${editing.featured ? 'checked' : ''}> عقار مميز (يظهر الأول)</label></div>
