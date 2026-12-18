@@ -1,13 +1,13 @@
 /* ============ المنصة ريل استيت — design system v3 (cream) ============ */
 :root{
-  --ink:#14110D; --ink-2:#0B0906; --ink-3:#3F3A32;
-  --gold:#C6AC83; --gold-deep:#7E6034; --gold-soft:#EFE6D5;
-  --paper:#F5F3EE; --stone:#EFEAE1; --card:#FFFFFF;
-  --warm:#DED7C9;
-  --muted:#6E675C; --line:#E2DCCF; --line-2:#ECE7DC;
+  --ink:#221C17; --ink-2:#120E0A; --ink-3:#3C352D;
+  --gold:#C9A24B; --gold-deep:#7E5F26; --gold-soft:#EADFC6;
+  --paper:#E8E1D9; --stone:#DED4C7; --card:#FEFCF9;
+  --warm:#CBBDAC;
+  --muted:#5E5549; --line:#D5CABC; --line-2:#E4DBD1;
   --ok:#2F6F62; --warn:#8A6A2F;
   --r:14px; --r-lg:20px;
-  --sh:0 18px 40px -30px rgba(20,17,13,.20);
+  --sh:0 18px 40px -30px rgba(34,28,23,.22);
   --f-head:'Cairo','Segoe UI',system-ui,sans-serif;
   --f-body:'IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif;
   --wrap:1200px;
@@ -50,7 +50,7 @@ p{margin:0}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 
 /* ---------- header ---------- */
-.hdr{position:sticky;top:0;z-index:50;background:rgba(245,243,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(232,225,217,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hdr-in{display:flex;align-items:center;gap:20px;height:78px}
 .logo{display:flex;flex-direction:column;align-items:center;line-height:1;gap:3px;flex:none}
 .logo-en{font-family:var(--f-head);font-weight:400;font-size:9.5px;letter-spacing:.34em;color:var(--gold-deep);text-transform:uppercase}
@@ -100,7 +100,7 @@ p{margin:0}
 .fan-pawn{display:block;width:clamp(112px,11.1vw,160px);height:auto;margin:0 auto;position:relative;z-index:2}
 .fan-rays{display:block;width:100%;height:clamp(52px,5vw,72px);margin-top:-4px;position:relative;z-index:1;pointer-events:none}
 .fan-links{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
-.fan-links line{stroke:#7E6034;stroke-opacity:1;stroke-width:1.6;stroke-linecap:round}
+.fan-links line{stroke:var(--gold-deep);stroke-opacity:1;stroke-width:1.6;stroke-linecap:round}
 .fan-items{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,1vw,16px);align-items:start;margin-top:-2px}
 .fan-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--gold-deep);text-decoration:none;transition:opacity .18s ease}
 .fan-item:hover{opacity:.72}
@@ -153,7 +153,7 @@ p{margin:0}
 .sb-field input,.sb-field select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--warm);
   color:var(--ink);padding:7px 0;font-size:14px;border-radius:0;appearance:none}
 .sb-field select option{color:var(--ink)}
-.sb-field input::placeholder{color:rgba(20,17,13,.38)}
+.sb-field input::placeholder{color:rgba(34,28,23,.40)}
 .sb-field input:focus,.sb-field select:focus{outline:none;border-bottom-color:var(--gold-deep)}
 .search-bar .btn{padding:12px 30px}
 
@@ -214,7 +214,7 @@ p{margin:0}
 .ph svg{width:44px;height:44px;opacity:.45}
 .tag{position:absolute;top:12px;inset-inline-start:12px;font-family:var(--f-head);font-size:11.5px;font-weight:600;
   padding:5px 12px;border-radius:4px;background:var(--ink);color:var(--paper);letter-spacing:.04em}
-.tag-rent{background:var(--gold-soft);color:#6E5A2E}
+.tag-rent{background:var(--gold-soft);color:#5C4418}
 .tag-sold{background:var(--stone);color:var(--ink);border:1px solid var(--gold)}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
 .card-type{font-size:11.5px;color:var(--gold-deep);font-weight:600;letter-spacing:.06em;font-family:var(--f-head)}
@@ -320,7 +320,7 @@ p{margin:0}
 .alert-err{background:#FBF1EC;color:#8A4B32;border:1px solid #EFD9CE}
 .empty{text-align:center;padding:56px 20px;color:var(--muted);border:1px dashed var(--warm);border-radius:var(--r-lg);background:var(--card)}
 .empty b{display:block;color:var(--ink);font-family:var(--f-head);font-size:17px;margin-bottom:6px}
-.demo-flag{background:var(--gold-soft);color:#6E5A2E;font-size:11.5px;font-family:var(--f-head);font-weight:600;
+.demo-flag{background:var(--gold-soft);color:#5C4418;font-size:11.5px;font-family:var(--f-head);font-weight:600;
   padding:5px 11px;border-radius:6px;display:inline-block}
 
 /* ---------- quiet motion ---------- */
